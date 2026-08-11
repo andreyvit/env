@@ -1,6 +1,6 @@
 .PHONY: help preinstall-mac preinstall-linux mac linux common install-mac install-common
 .PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-brew
-.PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig
+.PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig zedconfig
 .PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements
 .PHONY: retired-kwm retired-itunes
 
@@ -20,7 +20,7 @@ help:
 preinstall-mac: preinstall-env-symlink preinstall-brew
 preinstall-linux:
 
-mac: common sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon karabiner-elements
+mac: common zedconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon karabiner-elements
 linux: common
 common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig
 
@@ -64,6 +64,12 @@ tmuxconf:
 emacsconfig:
 	rm -f ~/.emacs
 	ln -s ~/env/config/emacs ~/.emacs
+
+zedconfig:
+	mkdir -p ~/.config
+	@test ! -e ~/.config/zed || test -L ~/.config/zed || \
+		{ echo "~/.config/zed exists and is not a symlink; move it aside first"; exit 1; }
+	ln -sfn ~/env/config/zed ~/.config/zed
 
 xcode:
 	mkdir -p ~/Library/Developer/Xcode/UserData/
@@ -193,6 +199,7 @@ install-brew:
 
 	# fonts
 	$(BREW) install --cask font-jetbrains-mono
+	$(BREW) install --cask font-victor-mono
 	$(BREW) install --cask font-ia-writer-duo
 	$(BREW) install --cask font-ia-writer-mono
 	$(BREW) install --cask font-ia-writer-quattro
