@@ -22,7 +22,7 @@ help:
 preinstall-mac: preinstall-env-symlink preinstall-brew
 preinstall-linux:
 
-mac: common zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon karabiner-elements
+mac: common zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon
 linux: common
 common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills
 
