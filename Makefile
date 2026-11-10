@@ -184,6 +184,8 @@ install-brew:
 	$(BREW) install go
 	$(BREW) install node
 	$(BREW) install deno
+	$(BREW) install anomalyco/tap/opencode
+	$(BREW) install can1357/tap/omp
 	$(BREW) install uv
 	$(BREW) install direnv
 	$(BREW) install pt
@@ -231,6 +233,7 @@ install-brew:
 	$(BREW) install --cask optimage
 	$(BREW) install --cask trezor-suite
 	$(BREW) install --cask omnioutliner
+	$(BREW) install --cask prismlauncher
 	# $(BREW) install --cask krisp
 
 	# fonts
