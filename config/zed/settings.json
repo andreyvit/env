@@ -7,6 +7,13 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "disable_ai": true,
+  "which_key": {
+    "enabled": true
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
   "cli_default_open_behavior": "new_window",
   "git_panel": {
     "dock": "left"
@@ -15,6 +22,21 @@
     "provider": "zed"
   },
   "agent_servers": {
+    "grok-build": {
+      "default_config_options": {
+        "reasoning_effort": "medium"
+      },
+      "type": "custom",
+      "command": "/Users/andreyvit/.grok/bin/grok",
+      "args": ["agent", "stdio"]
+    },
+    "codex-acp": {
+      "default_config_options": {
+        "reasoning_effort": "low",
+        "mode": "agent-full-access"
+      },
+      "type": "registry"
+    },
     "claude-acp": {
       "type": "registry",
       "default_mode": "acceptEdits"
@@ -32,6 +54,12 @@
   },
   "vim_mode": false,
   "agent": {
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+      "allow_fs_write_all": true,
+      "allow_all_hosts": true
+    },
+    "sidebar_side": "right",
     "tool_permissions": {
       "default": "allow"
     },
@@ -135,12 +163,12 @@
     "coloring": "indent_aware"
   },
   "project_panel": {
+    "folder_indicator": "icon",
     "entry_spacing": "standard",
     "button": true,
     "default_width": 240.0,
     "dock": "left",
     "file_icons": false,
-    "folder_icons": true,
     "git_status": true,
     "indent_size": 10,
     "auto_reveal_entries": true,
@@ -150,11 +178,11 @@
     }
   },
   "outline_panel": {
+    "folder_indicator": "icon",
     "button": true,
     "default_width": 240,
     "dock": "right",
     "file_icons": true,
-    "folder_icons": true,
     "git_status": true,
     "indent_size": 20,
     "auto_reveal_entries": true,
@@ -204,10 +232,6 @@
       "enable_language_server": false,
       "prettier": { "allowed": false }
     },
-    "Make": {
-      "hard_tabs": true,
-      "tab_size": 8
-    }
   },
   "lsp": {
     "gopls": {
@@ -229,7 +253,6 @@
         "hints": {}
       }
     },
-    "html": {}
   },
   "experimental.theme_overrides": {
     // "editor.background": "#333",
