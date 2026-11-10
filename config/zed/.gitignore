@@ -4,3 +4,5 @@
 conversations/
 embeddings/
 prompts/
+
+/settings.json.before-*

@@ -264,9 +264,11 @@
   "context_servers": {
     // "linear": {
     //   "source": "custom",
-    //   "command": "npx",
-    //   "args": ["-y", "mcp-remote", "https://mcp.linear.app/sse"],
+    //   "command": "npx",//mcp.linear.app/sse"],
     //   "env": {}
     // }
+    "notion": {
+      "url": "https://mcp.notion.com/mcp"
+    }
   }
 }
