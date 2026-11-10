@@ -1,0 +1,14 @@
+[
+    {
+        "caption": "Open in Default App",
+        "command": "git",
+        "args": {
+            "argv": [
+                "-c",
+                "alias.open-default-app=!/usr/bin/open",
+                "open-default-app",
+                "$working_dir/$path"
+            ]
+        }
+    }
+]

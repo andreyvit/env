@@ -1,0 +1,40 @@
+[
+    {
+        "keys": [
+            "alt+enter"
+        ],
+        "command": "git",
+        "args": {
+            "argv": [
+                "-c",
+                "alias.open-default-app=!/usr/bin/open",
+                "open-default-app",
+                "$working_dir/$path"
+            ]
+        },
+        "context": [
+            {
+                "key": "is_diff"
+            }
+        ]
+    },
+    {
+        "keys": [
+            "alt+enter"
+        ],
+        "command": "git",
+        "args": {
+            "argv": [
+                "-c",
+                "alias.open-default-app=!/usr/bin/open",
+                "open-default-app",
+                "$working_dir/$path"
+            ]
+        },
+        "context": [
+            {
+                "key": "is_blame"
+            }
+        ]
+    }
+]

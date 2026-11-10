@@ -100,8 +100,9 @@ sublime-packages:
 
 sublime-merge-packages:
 	mkdir -p ~/"Library/Application Support/Sublime Merge/Packages"
-	rm -rf ~/"Library/Application Support/Sublime Merge/Packages/User"
-	ln -s ~/env/SublimeMerge/User ~/"Library/Application Support/Sublime Merge/Packages/User"
+	@test ! -e ~/"Library/Application Support/Sublime Merge/Packages/User" || test -L ~/"Library/Application Support/Sublime Merge/Packages/User" || \
+		{ echo "Sublime Merge Packages/User exists and is not a symlink; move it aside first"; exit 1; }
+	ln -sfn ~/env/SublimeMerge/User ~/"Library/Application Support/Sublime Merge/Packages/User"
 
 hammerspoon:
 	rm -rf ~/.hammerspoon
