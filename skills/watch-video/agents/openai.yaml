@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watch Video"
+  short_description: "Inspect Loom, Supercut, and YouTube videos"
+  default_prompt: "Use $watch-video to inspect this Loom, Supercut, or YouTube video and summarize the actionable evidence."
