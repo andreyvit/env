@@ -1,0 +1,93 @@
+{
+  "all": {
+    "ACMEEmail": "andrey@tarantsov.com",
+    "ExpenseConfig": {
+      "accounts": [
+        "SOLO Assistant",
+        "Held By Assistant",
+        "Alisa Business"
+      ],
+      "budget": "Family Budget",
+      "budget_currency": "USD",
+      "categories": [
+        "Home & Garden",
+        "Utilities",
+        "Other gifts",
+        "New Year gifts",
+        "Pet food",
+        "Car maintenance",
+        "Assistant Daily",
+        "Assistant pay",
+        "Vet",
+        "Rent",
+        "Sasha",
+        "Alisa Shopping",
+        "Annual home maintenance",
+        "Medical",
+        "Home appliances",
+        "Tech upgrades",
+        "Online",
+        "Denis flights",
+        "Insurance",
+        "Cat grooming"
+      ],
+      "currencies": [
+        {
+          "code": "USD",
+          "format": "$9.99",
+          "rate": 1
+        },
+        {
+          "code": "GEL",
+          "format": "\u20be9.99",
+          "rate": 2.6
+        }
+      ],
+      "default_currency": "GEL",
+      "hide_balance": [
+        "Alisa Business"
+      ],
+      "page_title": "Assistant Expenses",
+      "secondary_currency": "GEL",
+      "ynabToken": "default:6q7XctLOd8rLwRa42aivkv+obocc3LDR4jyfbNej4rN5iUg2+5dlRy/9A8ytv9JQXwaYtvj4t1u0e8MYvrKFTodMYEgPzW7ZDPQy54z6bQ+TNAE="
+    },
+    "ExpenseHost": "assistant-budget.tarantsov.com",
+    "ExpensePasswordHash": "default:/qoxA1G7cNA2oh1nTSOF6D9yHvvrYOAz8kbfxMHutYmYSpdsScPotGPMrr+7INpbZIPBsnX2PilZJtpeHsfE9JVsLli2/1sd2pHZo92PRStmHCkD8vWaLBETjlmmrc9tYvfDgw==",
+    "ExpenseUsername": "assistant",
+    "StaticSites": {
+      "tarantsov.com": "/srv/tarantsov-www/current"
+    },
+    "Redirects": {
+      "www.tarantsov.com": "tarantsov.com"
+    }
+  },
+  "all-local": {
+    "ACMECachePath": ".cache/acme",
+    "ConfigOverridesPath": "config-local.json",
+    "HTTPAddress": "127.0.0.1:8080",
+    "SecretKeyringPath": ".keyring",
+    "StaticSites": {
+      "tarantsov.com": "../../../Developer/pub/tarantsov/public"
+    }
+  },
+  "all-production-like": {
+    "ACMECachePath": "/srv/personal/acme",
+    "HTTPAddress": ":80",
+    "HTTPSAddress": ":443",
+    "SecretKeyringPath": "/srv/personal/keyring"
+  },
+  "development": {},
+  "production": {
+    "ConfigOverridesPath": "/srv/personal/production.json",
+    "ConfigOverridesPathRequired": true
+  },
+  "staging": {
+    "ACMECachePath": "/srv/personal/acme-staging",
+    "ACMEDirectoryURL": "https://acme-staging-v02.api.letsencrypt.org/directory",
+    "ConfigOverridesPath": "/srv/personal/staging.json",
+    "ConfigOverridesPathRequired": true
+  },
+  "testing": {
+    "HTTPAddress": "127.0.0.1:8081"
+  }
+}

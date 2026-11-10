@@ -1,0 +1,4 @@
+/.keyring
+/config-local.json
+/.cache/
+/bin/
