@@ -112,21 +112,13 @@ bindkey -e                     # enable eMacs-style bindings
 ##### INTEGRATIONS #####
 #
 
-mkdir -p ~/.zshplugins
-[[ -r ~/.zshplugins/znap/znap.zsh ]] || git clone --depth 1 -- https://github.com/marlonrichert/zsh-snap.git ~/.zshplugins/znap/
-source ~/.zshplugins/znap/znap.zsh
-
-# znap source marlonrichert/zsh-autocomplete
-
 # if [ -f '/Users/andreyvit/google-cloud-sdk/path.zsh.inc' ]; then source '/Users/andreyvit/google-cloud-sdk/path.zsh.inc'; fi
 # if [ -f '/Users/andreyvit/google-cloud-sdk/completion.zsh.inc' ]; then source '/Users/andreyvit/google-cloud-sdk/completion.zsh.inc'; fi
 # test -f ~/.iterm2_shell_integration.zsh && source ~/.iterm2_shell_integration.zsh
 # if which swiftenv > /dev/null; then eval "$(swiftenv init -)"; fi
 # export SDKMAN_DIR="$HOME/.sdkman"; [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-znap eval pkgx 'pkgx --shellcode'
-znap eval direnv 'direnv hook zsh'
-znap eval atuin 'atuin init zsh'
-znap eval zoxide 'zoxide init zsh'
+eval "$(direnv hook zsh)"
+eval "$(zoxide init zsh)"
 
 zstyle ':autocomplete:*complete*:*' insert-unambiguous yes   # insert common substring first
 
