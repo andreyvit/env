@@ -122,4 +122,10 @@ eval "$(zoxide init zsh)"
 
 zstyle ':autocomplete:*complete*:*' insert-unambiguous yes   # insert common substring first
 
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+
 true
