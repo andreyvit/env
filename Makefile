@@ -2,7 +2,7 @@
 .PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-brew
 .PHONY: install-gocachetrim install-gocachetrim-agent
 .PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills zedconfig cmuxconfig
-.PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements
+.PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements ulysses
 .PHONY: retired-kwm retired-itunes
 
 BREW = HOMEBREW_NO_ASK=1 brew
@@ -10,6 +10,7 @@ BREW = HOMEBREW_NO_ASK=1 brew
 help:
 	@echo "make preinstall-mac mac install-mac"
 	@echo "make preinstall-linux linux"
+	@echo "make ulysses  # after launching Ulysses once"
 	@echo ""
 	@echo "NOTE:"
 	@echo ""
@@ -123,6 +124,23 @@ karabiner-elements:
 	mkdir -p  ~/.config/karabiner/
 	rm -f  ~/.config/karabiner/karabiner.json
 	ln -s ~/env/config/karabiner.json ~/.config/karabiner/karabiner.json
+
+ulysses:
+	@! pgrep -x Ulysses >/dev/null || \
+		{ echo "*** Quit Ulysses before configuring it ***"; exit 1; }
+	@preferences="$(HOME)/Library/Group Containers/X5AZV975AG.com.soulmen.shared/Ulysses/Settings/LocalPreferences.plist"; \
+		test -f "$$preferences" || \
+			{ echo "*** Launch Ulysses once before configuring it ***"; exit 1; }; \
+		/usr/bin/plutil -replace editor.fontName -string iAWriterDuoS-Regular "$$preferences"; \
+		for domain in com.soulmen.ulysses-setapp com.soulmen.ulysses3; do \
+			theme_root="$(HOME)/Library/Containers/$$domain/Data/Library/Application Support/Ulysses/Themes"; \
+			theme_file=$$(/usr/bin/grep -l 'displayName="Tomorrow"' "$$theme_root"/*/Theme.xml 2>/dev/null | /usr/bin/head -n 1); \
+			test -z "$$theme_file" || break; \
+		done; \
+		test -n "$$theme_file" || \
+			{ echo "*** Let Ulysses sync or install the Tomorrow theme first ***"; exit 1; }; \
+		theme_id=$$(/usr/bin/basename "$$(/usr/bin/dirname "$$theme_file")" ._ultheme); \
+		/usr/bin/defaults write "$$domain" themes -dict currentTheme "$$theme_id"
 
 retired-kwm:
 	rm -rf ~/.kwm
