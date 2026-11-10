@@ -1,5 +1,6 @@
 .PHONY: help preinstall-mac preinstall-linux mac linux common install-mac install-common
 .PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-brew
+.PHONY: install-gocachetrim install-gocachetrim-agent
 .PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills zedconfig cmuxconfig
 .PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements
 .PHONY: retired-kwm retired-itunes
@@ -24,7 +25,7 @@ mac: common zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-
 linux: common
 common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills
 
-install-mac: install-brew install-mas install-common
+install-mac: install-brew install-mas install-common install-gocachetrim-agent
 install-common: install-gopkg install-npm
 
 preinstall-env-symlink:
@@ -303,9 +304,38 @@ install-mas:
 	mas install 1663047912     # Screens 5
 	mas install 6740315592     # Spokenly
 
-install-gopkg:
+install-gopkg: install-gocachetrim
 	go install github.com/cortesi/modd/cmd/modd@latest
 	go install golang.org/x/tools/gopls@latest
+
+install-gocachetrim:
+	go install github.com/dotwaffle/gocachetrim@latest
+
+install-gocachetrim-agent: install-gocachetrim
+	@set -eu; \
+		go_bin=$$(go env GOBIN); \
+		if [ -z "$$go_bin" ]; then go_path=$$(go env GOPATH); go_bin="$${go_path%%:*}/bin"; fi; \
+		go_cache=$$(go env GOCACHE); \
+		label=com.andreyvit.gocachetrim; \
+		domain="gui/$$(id -u)"; \
+		agents="$(HOME)/Library/LaunchAgents"; \
+		logs="$(HOME)/Library/Logs"; \
+		plist="$$agents/$$label.plist"; \
+		launchctl print "$$domain" >/dev/null; \
+		mkdir -p "$$agents" "$$logs"; \
+		tmp=$$(mktemp "$$agents/.gocachetrim.XXXXXX"); \
+		trap 'if [ -e "$$tmp" ]; then unlink "$$tmp"; fi' EXIT; \
+		cp "config/gocachetrim/$$label.plist.in" "$$tmp"; \
+		plutil -insert ProgramArguments.0 -string "$$go_bin/gocachetrim" "$$tmp"; \
+		plutil -insert ProgramArguments.2 -string "$$go_cache" "$$tmp"; \
+		plutil -replace StandardErrorPath -string "$$logs/gocachetrim.log" "$$tmp"; \
+		plutil -lint -s "$$tmp"; \
+		if launchctl print "$$domain/$$label" >/dev/null 2>&1; then \
+			if cmp -s "$$tmp" "$$plist"; then exit 0; fi; \
+			launchctl bootout "$$domain/$$label"; \
+		fi; \
+		mv "$$tmp" "$$plist"; \
+		launchctl bootstrap "$$domain" "$$plist"
 
 install-npm:
 	npm install -g linearis

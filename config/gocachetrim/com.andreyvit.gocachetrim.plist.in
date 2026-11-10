@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.andreyvit.gocachetrim</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>-cache</string>
+		<string>-max-age</string>
+		<string>0</string>
+		<string>-max-size</string>
+		<string>50G</string>
+		<string>-min-age</string>
+		<string>2h</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>GOCACHETRIM_LOG</string>
+	<key>StartInterval</key>
+	<integer>3600</integer>
+</dict>
+</plist>
