@@ -3,625 +3,163 @@
 
 ## Step 1. Get Started
 
-Generate a private key:
-
-	ssh-keygen -t rsa -b 4096 -C 'andreyvit@imac+2016jun'
-
-Rsync Dropbox from another computer:
-
-	ssh andreyvit-mbp.local
-	# add the new public key to authorized_keys
-	rsync -azrv andreyvit-mbp.local:/Users/andreyvit/Dropbox/ ~/Dropbox
-
-Install Dropbox, log in.
-
-Open System Preferences → Keyboard → Modifier Keys, remap Caps Lock to Control
-
-
-## Step 2. Install Mac App Store apps
-
-(skip configuration instructions for now)
-
-### Most important
-
-- iA Writer
-	- after installation, copy this guide into iA Writer for easy updating
-- 1Password 
-	- install browser extensions in Safari and Chrome
-- Evernote
-	- Preferences
-		- General → “Show note counts in sidebar”
-		- Shortcuts (clear the others):
-			- Quick Note: ⌃⇧⌘N
-			- Clip Rectangle or Window: ⌃⇧⌘R
-			- Search: ⌃⇧⌘E
-	- right-click Notebooks, choose “Show Notebook List”
-- Day One
-
-### Productivity
-
-- Alinof Timer
-- Tictoc
-	- Preferences:
-		- Launch at Login
-		- Shortcut: F18 (need to configure Seil before you can do this)
-- Soulver
-- Stampnote
-- Firehose Chat
-	- Preferences: disable “Play sound when visitor arrives on your site”
-- Coffitivity
-- CloudApp
-	- log in
-
-### System Utilities
-
-- Shush
-	- Preferences:
-		- enable “Start Shush at login”
-		- enable “Double-tap hotkey toggles behavior”
-		- disable “Play audio cues”
-- Palua
-	- Preferences:
-		- enable “Launch at Startup”
-		- “Enable Smart Mode”
-		- use Function mode for these apps:
-			- Xcode
-- Moom
-	- Preferences → General:
-		-	“Treat drawers as part of their parent windows”
-		- “Launch automatically on login”
-		- disable “Show settings on launch”
-		- Run as: “faceless application”
-	- Preferences → Mouse:
-		- “Enable Move & Zoom grid” with: 16 x 8 cells
-		- “Enable access to custom controls”
-	- Preferences → Keyboard:
-		- Trigger keyboard control with hot key: §
-		- “Repeat to show grid”
-		- Arrow keys: “Move & Zoom to Half Screen”
-		- Arrow keys with Command: “Move to Other Display”
-		- Auto-dismiss after: “Move & Zoom”, “Other actions”
-	- Preferences → Custom:
-		- Define window sizes using: 16 x 8 cells
-		- Header: "Primary + Secondary"
-			- Move & Zoom, hotkey 1: left  side of 10:6 split (10x8)
-			- Move & Zoom, hotkey 2: right side of 10:6 split (6x8)
-		- Header: "Secondary + Primary"
-			- Move & Zoom, hotkey 3: left  side of 6:10 split (6x8)
-			- Move & Zoom, hotkey 4: right side of 6:10 split (10x8)
-			- Move & Zoom, hotkey R: top-right (10x6) - above terminal
-			- Move & Zoom, hotkey F: bottom-right (10x2) - for terminal
-		- Header: "4 Up"
-			- Move & Zoom, hotkey Q: top-left quarter (8x4)
-			- Move & Zoom, hotkey A: bottom-left quarter (8x4)
-			- Move & Zoom, hotkey W: top-right quarter (8x4)
-			- Move & Zoom, hotkey S: bottom-right quarter (8x4)
-		- Header: "3x2"
-			- Move & Zoom, hotkey P: top-left (6x4)
-			- Move & Zoom, hotkey ;: bottom-left (6x4)
-			- Move & Zoom, hotkey [: top-middle (6x4)
-			- Move & Zoom, hotkey ': bottom-middle (6x4)
-			- Move & Zoom, hotkey ]: top-right (6x4)
-			- Move & Zoom, hotkey \: bottom-right (6x4)
-		- Header: “Special”
-			- Move & Zoom, hotkey M: 12x8 centered (for messaging apps)
-- DaisyDisk
-- The Unarchiver
-- WiFi Explorer
-- Authy Bluetooth
-
-### Writing
-
-- Marked (no longer on sale)
-
-### Reading
-
-- Kindle
-	- log in
-- Pocket
-	- log in
-- Reeder 2
-	- add Feedly account (log in with Google)
-
-### Images/photos
-
-- GIF Brewery
-- Composure
-
-### Social
-
-- Tweetbot
-- Twitter
-- Textual 5
-- Telegram
-	- log in
-	- turn off “Notification icon”
-
-### Development Tools
-
-- RB App Checker Lite
-- CodeRunner
-- ColorSchemer Studio
-- Receigen
-- Dash
-	- Launch Dash at login
-	- Shortcut: ⌥Space
-	- Download docsets:
-		- Node.js
-		- Grunt
-		- Moment.js
-		- Express
-		- Man Pages
-		- Perl
-		- Bash
-		- Laravel
-		- Symfony
-		- JavaScript
-- Xcode
-	- Using Alcatraz, install Xcode plugins:
-		- CocoaPods
-		- FuzzyAutocomplete
-		- Peckham
-		- XcodeBoost
-		- XcodeWay
-	- General → Uncheck “Show live issues”
-	- Text Editing → Check “Show: Line numbers”
-	- Text Editing → Uncheck “Code folding ribbon”
-	- Text Editing → Fonts & Colors → select “Magnificient” color scheme
-	- Text Editing → Indentation → Tab key: “Indents always”
-	- Text Editing → Indentation → Indent wrapped lines by: 8
-	- Accounts: set up all accounts
-	- Downloads:
-		- download iOS simulators
-		- download iOS and Mac docsets
-		- enable automatic updating
-	- Behaviors:
-		- Disable all view actions in all standard behaviors
-		- Coding (⌘F1)
-			- Show navigator: Project navigator
-			- Hide debugger
-			- Hide utilities
-			- Show editor: Standard Editor
-		- Design (⌘F2)
-			- Hide navigator
-			- Hide debugger
-			- Hide utilities
-			- Show editor: Standard Editor
-		- Design Full Screen (⌘⌥F2)
-			- Hide navigator
-			- Hide debugger
-			- Hide utilities
-			- Show editor: Standard Editor
-		- Design + Code (⌘F3)
-			- Hide navigator
-			- Hide debugger
-			- Hide utilities
-			- Show editor: Assistant Editor
-		- Debugging (⌘F4)
-			- Show navigator: Debug navigator
-			- Show debugger with: Variables & Console
-			- Hide utilities
-			- Show editor: Standard Editor
-		- Full Screen Console (⌘⌥F4)
-			- Hide navigator
-			- Show debugger with: Console
-			- Hide utilities
-			- Hide editor
-		- Issues (⌘F10)
-			- Show navigator: Issue navigator
-			- Hide debugger
-			- Hide utilities
-			- Show editor: Standard Editor
-			- Navigate to: first new issue
-		- Testing (⌘F9)
-			- Show navigator: Test navigator
-			- Hide debugger
-			- Hide utilities
-			- Show editor: Standard Editor
-	- Key bindings:
-		- Refactor - Rename ⌃R
-		- Show Document Items ⌘O
-		- Jump to Next Counterpart ⌃Q
-		- Move Line Up ⌥P
-		- Move Line Down ⌥N
-		- Show Document Outline ⌃O
-		- Select Line ⌃L
-		- Select Word ⌃W
-
-
-## Retired
-
-- Things
-	- log in via 1Password
-	- enable “Quick Entry with Autofill” shortcut
-
-
-## Step 3. Install Other Apps
-
-- [GitHub for Mac](https://mac.github.com)
-	- start downloading repositories you’re interested in (unless you’re going to rsync them from another Mac)
-- [Homebrew](http://brew.sh)
-	- triggers installation of Apple command-line tools
-- [Sublime Text 3](http://www.sublimetext.com/3)
-	- use “Help → Enter License” to add a license from 1Password
-	- `ln -s /Applications/Sublime\ Text.app/Contents/SharedSupport/bin/subl /usr/local/bin`
-	- wait until you run `rake sublime` from env
-	- install [Package Control](https://packagecontrol.io/installation)
-
-System automation:
-
-- [Keyboard Maestro](http://www.keyboardmaestro.com/main/)
-	- run, enable Accessibility access
-	- File → Start Syncing
-	- enter a licence from 1Password
-	- Preferences:
-		- check “Launch engine at login”
-		- uncheck “Include Applications in Status Menu”
-- [TextExpander](http://smilesoftware.com/TextExpander/download.html)
-	- run, enable Accessibility access
-	- enter a licence from 1Password
-	- enable Dropbox syncing in preferences
-- [Karabiner](https://pqrs.org/osx/karabiner/) & Seil (under Additional Apps)
-	- System Preferences → Keyboard → Modifiers → Caps Lock: No Action
-	- Seil:
-		- change Caps Lock to F19 (keycode 80)
-		- Other Keys → change Escape to F18 (keycode 79)
-		- Other Keys → change Control_L to F17 (keycode 64)
-		- Other Keys → change Control_R to F17 (keycode 64)
-		- Keys on non-Apple keyboards --> Enable Application Key
-	- Karabiner:
-		- F17 to Control + Shift + Option
-		- PC Insert to §
-		- F13 to Fn
-		- Num Lock to Cmd-W in web browsers
-		- Change Fn Key → Fn+{letter,number,symbol} to Hyper (⇧⌃⌥⌘)
-		- Change F1..F19 → Functional Keys to F1..F12 → (F1 .. F9)
-		- Change F1..F19 → Fn+F1..F12 to Functional Keys → (F1 .. F9)
-		- Custom Shortcuts → Change F19 to Escape and Control
-		- For PC Users → Change Application Key to Option_R
-		- For Russian → Command_L for English; Command_R for Russian
-- [Shortcat](https://shortcatapp.com/download)
-- [Hazel](http://www.noodlesoft.com/hazel.php)
-	- enter a licence from 1Password
-	- Desktop: http://cl.ly/image/1D0o2538342B
-	- Downloads: http://cl.ly/image/3Z0m0e040f1d
-	- Trash: http://cl.ly/image/1p3O332I071e
-	- XXAttic: move to XAttic (options: copy folder structure from monitored folder)
-	- XXPermanent: move to XPermanent (options: copy folder structure from monitored folder)
-	- Turn off all Hazel notifications in Notification Center preferences
-
-Web browsers:
-
-- [Google Chrome](https://www.google.com/chrome/browser/desktop/)
-	- log in
-	- Chrome → Hide Notifications Icon
-- [Google Chrome Canary](https://www.google.com/chrome/browser/canary.html)
-	- log in
-	- Chrome → Hide Notifications Icon
-- [Firefox](https://www.mozilla.org/en-US/firefox/new/)
-- [Firefox Beta](https://www.mozilla.org/en-US/firefox/channel/)
-- [Opera](http://www.opera.com)
-- [Opera beta](http://www.opera.com/computer/beta)
-- [WebKit Nightly](http://nightly.webkit.org)
-
-Productivity:
-
-- [f.lux](https://justgetflux.com)
-	- run and let it use the current location
-- [Transmit](http://panic.com/transmit/)
-	- enter a licence code from 1Password
-	- enable favorites sync via Dropbox (see pw in 1Password)
-	- Files
-		- Double click: Edit in External Editor
-		- Custom Editors
-			- Add Sublime Text for *
-- [Clarify](http://www.clarify-it.com/download)
-- [You Need A Budget](http://www.youneedabudget.com/download)
-	- open the Family Budget
-- [OmniOutliner](https://www.omnigroup.com/omnioutliner)
-
-Utilities:
-
-- [AirServer](http://www.airserver.com/Download)
-- [iStat Menus](http://bjango.com/mac/istatmenus/)
-- [Arq](http://www.haystacksoftware.com/arq/)
-	- disable “Show notification after each successful backup”
-	- configure backups to h1
-		- dev
-		- Documents
-		- Pictures
-		- Dropbox
-		- XAttic
-		- XPermanent
-		- XXAttic
-		- XXPermanent
-- [Bartender](http://www.macbartender.com)
-	- hide all items, except:
-		- Tictoc
-		- Shush
-		- Volume
-		- Wi-Fi
-		- Input Source
-		- Battery
-		- Clock
-
-Web services:
-
-- [Skype](http://www.skype.com/en/download-skype/skype-for-mac/downloading/)
-	- Preferences → General:
-		- disable “Show status in menu bar”
-		- move read conversation to History after: One week
-		- Automatically accept incoming files
-		- Open safe files after receiving
-	- Preferences → Messaging:
-		- Emoticons: Don't show
-	- Preferences → Notifications:
-		- disable “Play sounds related to messages”
-		- disable “Play sounds related to contact availability
-		- in Notification preferences, set alert style to None
-	- Preferences → Audio/Video:
-		- disable “Automatically adjust microphone settings”
-	- Preferences → Advanced:
-		- “Display technical call information”
-
-Video:
-
-- [MPlayerX](http://mplayerx.org/download.html)
-- [Tranmission](https://www.transmissionbt.com/download/) (BitTorrent client)
-
-Development:
-
-- [Alcatraz](http://alcatraz.io) (Xcode plugin manager)
-- [Postgres app](http://postgresapp.com)
-	- then `ln -s /Applications/Postgres.app/Contents/Versions/9.4/bin/{psql,pg_dump,pg_restore} /usr/local/bin/`
-
-Other:
-
-- Install [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
-- Install [iBank 2 USB token drivers](https://ibank2.ru)
-	- run the banking applet once
-	- enable Unsafe java execution for the banking applet in Security preferences of Safari
-- [Minecraft](https://minecraft.net/download)
-- [Steam](http://store.steampowered.com/about/)
-- [Parallels Desktop](http://www.parallels.com/products/desktop/download/)
-- ScreenFlow — unzip from Dropbox → Downloaded Apps (cannot find a download link on the site)
-	- enter license code from 1Password
-
-
-## Step 4. Configure System Preferences
-
-General:
-
-- Sidebar icon size: Small
-- Show scroll bars: When scrolling
-- uncheck: “Close windows when quitting an app”
-- Recent items: 50
-
-Desktop & Screen Saver:
-
-- Desktop background
-	- add folder “Dropbox → Documents → Desktop Backgrounds”
-	- use the current vision board image
-	- mode: “Center”
-- Screen saver
-	- Arabesque
-	- enable “Show with clock”
-	- Start after: Never
-	- Hot Corners...
-		- bottom left: “Start Screen Saver”
-		- bottom right: “Put Display to Sleep”
-		- top right: “Disable Screen Saver”
-
-Mission Control:
-
-- disable all shortcuts
-
-Language & Region:
-
-- Add “English (U.S.)” as a primary language
-- Add Russian as a secondary language at the bottom of the list, pick “Russian - PC” keyboard layout when asked
-- The list of preferred languages should read: English (US), English, Russian
-- Region: United States
-- First day of week: Monday
-- Advanced...
-	- Measurement units: Metric
-	- Dates:
-		- Short: set to “2015-01-05” (aka ISO)
-
-Security & Privacy:
-
-- General:
-	- Require password: “5 seconds” after sleep or screen saver begins
-- Firewall
-	- Turn On
-- Spotlight
-	- disable “Finder search window keyboard shortcut”
-
-Keyboard:
-
-- “Show Keyboard & Character Viewers in menu bar”
-- Spelling → Set up... → only English (US) and Russian
-- Uncheck “Use smart quotes and dashes”
-- Shortcuts
-	- Full Keyboard Access: “All controls”
-	- Mission Control
-		- Move left a space: ⌃⌘,
-		- Move right a space: ⌃⌘.
-		- Switch to Desktop 1: ⌥D
-	- Services
-		- disable Text → “Convert Text to Simplified/Traditional Chinese”
-		- disable Internet → “MPlayerX: Open URL”
-	- Accessibility
-		- disable all checkboxes
-	- App Shortcuts
-		- Xcode
-			- “Copy Method and Function Declarations”: ⌃C
-			- “Duplicate Lines”: ⌘D
-		- Things
-			- “File...”: ⌘S
-
-Trackpad:
-
-- enable “Tap to click”
-
-Mouse:
-
-- enable secondary click
-- enable smart zoom
-- enable swipe between pages
-- disable mission control
-
-Sound:
-
-- enable “Show volume in menu bar”
-
-iCloud:
-
-- check all except for “Mail”
-
-Internet Accounts:
-
-- set up FastMail email, CalDAV and CardDAV (once it's available)
-- set up client email accounts
-- set up Twitter for @andreyvit, @livereload
-- set up Facebook
-- set up LinkedIn
-
-Sharing:
-
-- enable Screen Sharing
-- enable File Sharing
-- enable Remote Login
-
-App Store:
-
-- automatically download and install all updates (should be already checked)
-- enable “Automatically download apps purchased on other Macs”
-
-Dictation & Speech:
-
-- Dictionary → Shortcut: Off
-
-
-### Step 5. Configure System Apps
-
-Finder:
-
-- View → Show Status Bar
-- New Finder windows show: home folder
-- Preferences → Sidebar
-	- uncheck All My Files
-	- check the home folder (andreyvit)
-- Preferences → Advanced
-	- “When performing a search:” → “Search the Current Folder”
-
-Messages:
-
-- Add Jabber account
-- disable “Play sound effects”
-
-Safari:
-
-- Preferences → Advanced:
-	- Show full website address
-	- Show Develop menu
-
-iTunes:
-
-- disable “Notifications: When song changes”
-
-
-### Step 6. Configure Third-Party Apps
-
-Reorder dock icons:
-
-- Finder
-- Terminal
-- Messages
-- Telegram
-- Firehose Chat
-- Skype
-- iTunes
-- Safari
-- Google Chrome
-- Mail
-- YNAB (You Need A Budget)
-	- enter license from 1Password
-	
-- Evernote
-- iA Writer
-- Things
-- GitHub
-- Sublime Text
-- Xcode
-- iPhone Simulator
-
-Configure apps using instructions above while waiting for the items below to complete. Start with Keyboard Maestro, Seil and Karabiner.
-
-
-## Step 7. Install & Configure Command-Line Tools
-
-Change sudoers (`sudo visudo`) to:
-
-1. Add `NOPASSWD:` to `%admin`:
-
-		%admin  ALL=(ALL) NOPASSWD: ALL
-
-2. Override umask:
-
-		Defaults        umask_override
-		Defaults        umask=022
-
-Symlink env from iCloud Drive:
-
-	rsync -azrv andreyvit-mbp.local:~/env/ ~/env
-
-Clone Oh My Zsh:
-
-	git clone --depth=1 https://github.com/robbyrussell/oh-my-zsh.git ~/.oh-my-zsh
-
-Wait for Dropbox to finish syncing Dropbox/env, then:
-
-	ln -s ~/Dropbox/env ~/env
-    cd ~/Dropbox/env
-    rake config
-    rake xcode_user_data
-    rake sublime
-    make karabiner
-
-Rsync the rest of the data:
-
-	rsync -azrv andreyvit-mbp.local:~/dev/ ~/dev
-	rsync -azrv andreyvit-mbp.local:~/dev/neo/r300lafayette/ ~/dev/neo/r300lafayette
-	rsync -azrv andreyvit-mbp.local:/Volumes/JetDrive/ ~/JetDrive
-	rsync -azrv andreyvit-mbp.local:/Volumes/JetDrive/Images.sparsebundle ~/JetDrive
-
-After command-line tools and Homebrew installation finishes, install packages:
-
-	make brew
-	make gems
-	make npm
-	make cask
-	make python
-
-
-## Step 8. Final Configuration
-
-Tweak notification settings (System Preferences → Notifications) — may need to wait until the first notification comes:
-
-- FaceTime: disable “Play sound”
-- Mail: disable “Badge app icon”
-- Messages: alert style “None”, disable “Show in notification server”, disable “Play sound”
-- Telegram: alert style “None”, disable “Show in notification server”, disable “Play sound”
-- HazelHelper: alert style “None”, disable all checkboxes
-
-Enable FileVault.
-
-Enable Time Machine.
-
-
-## TODO
-
-- BitTorrent Sync
-- Adobe Creative Cloud
-- ScreenHero
+Start here on a new Mac. First complete the initial macOS setup (connect to the internet and create the local user account); Apple ID sign-in can happen during that setup.
+
+1. Sign in with Apple ID.
+2. Install 1Password and sign in.
+3. Set up SSH keys and authorize the public key for GitHub access.
+4. Install Git by installing Apple's command-line development tools (`xcode-select --install`). Wait for installation to finish.
+5. Install Setapp and sign in.
+6. Install Homebrew.
+7. Clone env into `~/env`:
+
+   ```sh
+   git clone git@github.com:andreyvit/env.git ~/env
+   ```
+
+8. Install the Codex app and sign in.
+9. Install the Claude app and sign in.
+10. Install pCloud Drive directly from pCloud and sign in. It is not installed by this repository's Homebrew targets. If migrating, copy the local folders below before adding their pCloud sync pairs.
+
+The Makefile is the source of truth for the remaining app and package installations. The steps below cover migration, running those targets, and manual configuration.
+
+### Migrate data and configure pCloud
+
+When migrating from another Mac, copy `~/Developer` and the local pCloud-synced folders. These permanent sync pairs were verified on this Mac on 2026-09-23; review the source Mac's pCloud Sync list for any other permanent folders to migrate.
+
+| Local folder | pCloud folder |
+| --- | --- |
+| `~/Vault` | `/Vault` |
+| `~/Personal` | `/Andrey/Personal` |
+
+`~/Developer` is a separate migration item, not one of the configured pCloud sync pairs. Copy the whole folder to preserve repositories, worktrees, and uncommitted work. Also review the source Mac's Desktop, Documents, Downloads, and other home folders for anything else to keep.
+
+Use `~/env/bin/rditto` from inside each destination folder on the **new Mac**. It copies between matching home-relative paths on the two Macs. Enable Remote Login on the source Mac and authorize the new Mac's SSH public key there first. Install Homebrew's `rsync` (`brew install rsync`, also included in `make install-brew`) and ensure it is on PATH: `rditto` uses `--info=progress2`.
+
+Replace `SOURCE_MAC` with the source Mac's SSH hostname or alias:
+
+```sh
+mkdir -p ~/Developer ~/Vault ~/Personal
+(cd ~/Developer && ~/env/bin/rditto SOURCE_MAC)
+(cd ~/Vault && ~/env/bin/rditto SOURCE_MAC)
+(cd ~/Personal && ~/env/bin/rditto SOURCE_MAC)
+```
+
+For each invocation, choose **Download** (`d`), review the dry run, then confirm. `rditto` uses `--delete`, so destination-only files will be removed; do not confirm if the destination contains newer work you need to keep. Keep pCloud sync for these destination folders unconfigured or paused while copying.
+
+After copying, add the sync pairs above in pCloud Drive and let it finish reconciling. On a fresh setup without a source Mac, create these local folders and configure the same pairs to download their contents from pCloud. `~/pCloud Drive` is the virtual drive, not a folder to copy with `rditto`.
+
+## Step 2. Install apps and configure env
+
+Sign in to the Mac App Store, then run:
+
+```sh
+cd ~/env
+make preinstall-mac mac install-mac
+```
+
+Follow any manual instructions printed by the targets. `preinstall-mac` checks Homebrew and its PATH setup; `mac` links the configuration stored in env; `install-mac` installs Homebrew apps and tools, Mac App Store apps, Go tools, and npm packages. It also starts Syncthing through the Homebrew target.
+
+For a partial rerun, use `make install-brew`, `make install-mas`, or `make install-common`. Keep the app inventory in the Makefile rather than maintaining a second list here. The initial installs in Step 1 are the bootstrap exceptions.
+
+When migrating, preserve any existing app configuration that has not yet been incorporated into env before running the configuration targets. Some targets replace configuration folders; others stop if an existing folder must be moved aside. Open a new terminal after setup so it picks up the shell configuration.
+
+### Go build cache
+
+`make install-mac` sets up an hourly `gocachetrim` LaunchAgent for your macOS account. To set it up separately, run `make install-gocachetrim-agent` from your desktop session. Each trim targets 50 GiB and keeps entries whose Go cache timestamps are less than two hours old, so the cache can stay above the target during heavy builds.
+
+To trim now and check the result, run:
+
+```sh
+launchctl kickstart "gui/$(id -u)/com.andreyvit.gocachetrim"
+tail -f ~/Library/Logs/gocachetrim.log
+```
+
+## Step 3. Configure apps
+
+Restore accounts, licenses from 1Password, and existing app settings. Complete the manual setup below after installation and data migration.
+
+### Keyboard Maestro
+
+- Enter the license from 1Password.
+- Enable Accessibility access for Keyboard Maestro and its engine.
+- Use File → Start Syncing and select the **existing macro sync file** from the migrated/synced files. Check the source Mac for its location; do not create a separate empty sync file for the new Mac.
+- Enable launching the engine at login.
+- Disable “Include Applications in Status Menu”.
+- Verify that macro groups and shortcuts have appeared, and try a familiar macro.
+
+### Browsers and 1Password
+
+- Sign in to Chrome and restore the browser profile.
+- Enable the 1Password extensions in Safari and Chrome, and connect them to the desktop app.
+- In Safari, show the full website address and enable web developer features.
+
+### Editors and development tools
+
+- Sublime Text and Sublime Merge: enter licenses from 1Password. Their user configuration is linked by `make mac`; enable Package Control in Sublime Text if needed and let packages restore.
+- Zed: its configuration is linked by `make mac`; sign in and restore any required service connections.
+- Xcode: launch it to complete first-run setup, add developer accounts, and download the platforms/simulators needed for current projects. The Makefile links snippets, themes, and key bindings from env. Enable line numbers and select the preferred synced theme; check editing and behavior preferences against the source Mac.
+- Dash: launch at login, set the shortcut to ⌥Space, and download docsets for the tools currently in use.
+
+### Automation and window management
+
+- Hammerspoon: enable Accessibility access and reload the configuration linked from env.
+- Rectangle Pro: restore the preferred window layouts and shortcuts, and enable the required Accessibility access.
+- Hazel: enter the license from 1Password and restore existing rules from the source Mac. Check their folder paths against the new home folder before enabling them. Disable Hazel notifications.
+
+### Transmit
+
+- Enter the license from 1Password and restore saved connections from the source Mac.
+- Set double-click to edit in an external editor.
+- Set Sublime Text as the custom editor for `*`.
+
+### Writing and notes
+
+- Evernote: sign in and let notes sync. Restore the preferred note-list layout and shortcuts from the source Mac.
+- iA Writer: restore access to the writing folders.
+- Ulysses (Setapp; configuration target in the Makefile): launch it once, let its library and Tomorrow theme sync, then quit it and run `make ulysses` from `~/env`. This selects iA Writer Duo S and the Tomorrow theme. If configuring manually, select the same font and theme.
+
+### Accounts and background services
+
+- Sign in to the communication and productivity apps installed by the Makefile, including Telegram, Slack, and Zoom.
+- Restore Syncthing device/folder connections if used on the source Mac; review local paths before enabling folder sync.
+- Verify pCloud has finished reconciling the folder pairs from Step 1.
+- Review login items so the intended automation and sync tools start automatically.
+
+## Step 4. Configure macOS
+
+Use System Settings to restore these preferences. Exact labels can vary by macOS version.
+
+### Keyboard, language, and input
+
+- Remap Caps Lock to Control using the built-in modifier-key settings.
+- Set English (US) as the primary language and add Russian with the Russian - PC input source.
+- Set region to United States, first day of week to Monday, measurement units to Metric, and short dates to ISO format (`YYYY-MM-DD`).
+- Enable keyboard navigation across controls and show input sources in the menu bar.
+- Enable spelling for English and Russian; disable smart quotes and dashes.
+- Clear system shortcuts that conflict with app shortcuts. Restore Mission Control shortcuts: previous space ⌃⌘,; next space ⌃⌘.; Desktop 1 ⌥D.
+- Restore Xcode app shortcuts: “Copy Method and Function Declarations” ⌃C and “Duplicate Lines” ⌘D.
+
+### Desktop, pointing devices, and Finder
+
+- Show scroll bars when scrolling; keep windows when quitting apps.
+- Restore the desktop background from migrated files.
+- Restore hot corners: bottom left starts the screen saver, bottom right puts the display to sleep, top right disables the screen saver.
+- Enable tap to click on the trackpad. For a mouse, enable secondary click, smart zoom, and swiping between pages; disable the Mission Control gesture.
+- In Finder, show the status bar, make new windows open the home folder, add the home folder to the sidebar, and search the current folder by default.
+- Arrange the Dock around the apps actually in use.
+
+### Accounts, sharing, and updates
+
+- Enable the intended iCloud services; leave iCloud Mail off.
+- Add FastMail and current work email/calendar/contact accounts.
+- Configure Screen Sharing, File Sharing, and Remote Login for the access needed on this Mac.
+- Enable automatic macOS and app updates.
+
+## Step 5. Final checks
+
+- Enable FileVault and the firewall, and require a password shortly after sleep or the screen saver starts.
+- Configure Time Machine and verify the first backup completes.
+- Adjust notifications after apps have launched: disable FaceTime sounds, Mail badges, Messages and Telegram alerts/sounds, and Hazel notifications.
+- Check that migrated repositories and uncommitted work are present in `~/Developer`.
+- Verify pCloud sync, Keyboard Maestro macros, editor settings, and SSH access.
