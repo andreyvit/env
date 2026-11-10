@@ -1,6 +1,6 @@
 .PHONY: help preinstall-mac preinstall-linux mac linux common install-mac install-common
 .PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-brew
-.PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig zedconfig cmuxconfig
+.PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills zedconfig cmuxconfig
 .PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements
 .PHONY: retired-kwm retired-itunes
 
@@ -22,7 +22,7 @@ preinstall-linux:
 
 mac: common zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon karabiner-elements
 linux: common
-common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig
+common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills
 
 install-mac: install-brew install-mas install-common
 install-common: install-gopkg install-npm
@@ -64,6 +64,16 @@ tmuxconf:
 emacsconfig:
 	rm -f ~/.emacs
 	ln -s ~/env/config/emacs ~/.emacs
+
+agent-skills:
+	mkdir -p ~/.codex/skills ~/.claude/skills
+	ln -sfn ~/env/skills/download-movie ~/.codex/skills/download-movie
+	ln -sfn ~/env/skills/download-movie ~/.claude/skills/download-movie
+	ln -sfn ~/env/skills/hatch-pet ~/.codex/skills/hatch-pet
+	ln -sfn ~/env/skills/watch-video ~/.codex/skills/watch-video
+	ln -sfn ~/env/skills/watch-video ~/.claude/skills/watch-video
+	ln -sfn ~/env/skills/bring-config-into-env ~/.codex/skills/bring-config-into-env
+	ln -sfn ~/env/skills/bring-config-into-env ~/.claude/skills/bring-config-into-env
 
 zedconfig:
 	mkdir -p ~/.config
