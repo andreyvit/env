@@ -33,8 +33,13 @@ fi
 if ! grep -Eq '^[[:space:]]*127\.0\.1\.1[[:space:]].*\bskiros\b' /etc/hosts; then
     printf '127.0.1.1 skiros\n' >> /etc/hosts
 fi
+cat > /etc/sysctl.d/99-tailscale-forwarding.conf <<'EOF'
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+EOF
+sysctl -p /etc/sysctl.d/99-tailscale-forwarding.conf
 if tailscale ip -4 >/dev/null 2>&1; then
-    tailscale set --hostname=skiros
+    tailscale set --hostname=skiros --advertise-exit-node
 fi
 
 # Install private files once. Subsequent repairs and deploys preserve them.

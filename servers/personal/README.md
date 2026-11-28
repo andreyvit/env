@@ -42,6 +42,8 @@ Run `bash /root/personal-setup/setup.sh` as root. It installs the packages, loca
 
 Enroll the server in Tailscale as `skiros`. In the admin console, select the machine and disable key expiry. Verify that a separate machine can SSH to its tailnet address with a key. Then create `/etc/personal-ssh-tailnet-only` and remove the public UFW rule with `ufw delete allow 22/tcp`. Keep the provider console available for recovery.
 
+Skiros is an optional Tailscale exit node. If this is a fresh device, rerun `setup.sh` after enrollment to advertise the route, then approve **Use as exit node** under the device’s **Routing Settings**.
+
 ## DNS cutover
 
 Since November 28, 2026, NearlyFreeSpeech serves these A records on Skiros:
