@@ -47,7 +47,9 @@ Host bhas101
 Host rhodes
   Hostname rhodes.tarantsov.com
 
-Host skiros
+Host skiros skiros.tarantsov.com
+  HostName skiros
+  HostKeyAlias skiros
   User root
 
 Host bh201

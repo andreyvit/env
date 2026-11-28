@@ -1,6 +1,6 @@
 # Skiros
 
-Debian 13 on Prepaid-Host in Frankfurt. Admin over Tailscale as `root@skiros`. Caddy serves the blog and terminates HTTPS. Each app has its own user, binary, and systemd unit.
+Debian 13 on Prepaid-Host in Frankfurt. Admin over Tailscale with `ssh skiros`. The env SSH config also sends `ssh root@skiros.tarantsov.com` to Skiros’s Tailscale address. Caddy serves the blog and terminates HTTPS. Each app has its own user, binary, and systemd unit.
 
 | Site | Source checkout under `~/Developer` | On the server |
 | --- | --- | --- |
