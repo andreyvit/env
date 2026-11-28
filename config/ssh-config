@@ -47,6 +47,9 @@ Host bhas101
 Host rhodes
   Hostname rhodes.tarantsov.com
 
+Host skiros
+  User root
+
 Host bh201
   Hostname bh201.bubblehouse.com
   User root

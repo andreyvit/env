@@ -1,6 +1,6 @@
-# Personal VPS
+# Skiros
 
-Debian 13 on Prepaid-Host in Frankfurt. Admin over Tailscale as `root@personal-vps`. Caddy serves the blog and terminates HTTPS. Each app has its own user, binary, and systemd unit.
+Debian 13 on Prepaid-Host in Frankfurt. Admin over Tailscale as `root@skiros`. Caddy serves the blog and terminates HTTPS. Each app has its own user, binary, and systemd unit.
 
 | Site | Source checkout under `~/Developer` | On the server |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Run [build.sh](build.sh) on the Mac with the source checkouts. Pass an app name 
 ```sh
 out=$(mktemp -d)
 ./build.sh "$out" ynabexpenseform
-host=root@personal-vps
+host=root@skiros
 ssh "$host" 'install -d -m700 /root/personal-setup /root/personal-seed/bin'
 scp setup.sh Caddyfile "$host:/root/personal-setup/"
 scp "$out/bin/ynabexpenseform" "$host:/root/personal-seed/bin/"
@@ -40,9 +40,17 @@ Place the script and Caddyfile together in `/root/personal-setup/`. Stage fresh 
 
 Run `bash /root/personal-setup/setup.sh` as root. It installs the packages, locale, firewall, Caddy, and service units. Rerunning it preserves private settings and live app data.
 
-Enroll the server in Tailscale as `personal-vps`. In the admin console, select the machine and disable key expiry. Verify that a separate machine can SSH to its tailnet address with a key. Then create `/etc/personal-ssh-tailnet-only` and remove the public UFW rule with `ufw delete allow 22/tcp`. Keep the provider console available for recovery.
+Enroll the server in Tailscale as `skiros`. In the admin console, select the machine and disable key expiry. Verify that a separate machine can SSH to its tailnet address with a key. Then create `/etc/personal-ssh-tailnet-only` and remove the public UFW rule with `ufw delete allow 22/tcp`. Keep the provider console available for recovery.
 
 ## DNS cutover
+
+Since November 28, 2026, NearlyFreeSpeech serves these A records on Skiros:
+
+| Name | Address | TTL |
+| --- | --- | --- |
+| `tarantsov.com` | `204.11.1.205` | 600 seconds |
+| `www.tarantsov.com` | `204.11.1.205` | 600 seconds |
+| `assistant-budget.tarantsov.com` | `204.11.1.205` | Zone default, 3600 seconds |
 
 Check the blog and app routes with `curl --resolve NAME:443:NEW_IP https://NAME/`. Check the local backends separately for sites protected by Caddy authentication. New domains without a cached certificate get one after DNS points here.
 

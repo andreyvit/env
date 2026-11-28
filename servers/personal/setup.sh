@@ -23,6 +23,20 @@ if ! locale -a | grep -Fxq en_US.utf8; then
 fi
 update-locale LANG=en_US.UTF-8
 
+# Keep the host name across reboots and use it for the Tailscale device.
+if [[ -d /etc/cloud/cloud.cfg.d ]]; then
+    printf 'preserve_hostname: true\n' > /etc/cloud/cloud.cfg.d/99-skiros-hostname.cfg
+fi
+if [[ $(hostnamectl --static) != skiros ]]; then
+    hostnamectl set-hostname skiros
+fi
+if ! grep -Eq '^[[:space:]]*127\.0\.1\.1[[:space:]].*\bskiros\b' /etc/hosts; then
+    printf '127.0.1.1 skiros\n' >> /etc/hosts
+fi
+if tailscale ip -4 >/dev/null 2>&1; then
+    tailscale set --hostname=skiros
+fi
+
 # Install private files once. Subsequent repairs and deploys preserve them.
 install -d -m750 -o root -g caddy /etc/caddy/auth
 target=/etc/caddy/auth/ynabexpenseform
