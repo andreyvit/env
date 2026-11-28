@@ -25,18 +25,14 @@ update-locale LANG=en_US.UTF-8
 
 # Install private files once. Subsequent repairs and deploys preserve them.
 install -d -m750 -o root -g caddy /etc/caddy/auth
-for app in vdemir ynabexpenseform buddyd; do
-    target=/etc/caddy/auth/$app
-    if [[ ! -e $target && -s $seed/private/auth/$app ]]; then
-        install -m640 -o root -g caddy "$seed/private/auth/$app" "$target"
-    fi
-done
-for app in vdemir ynabexpenseform buddyd; do
-    [[ -s /etc/caddy/auth/$app ]] || { echo "Missing auth file for $app" >&2; exit 1; }
-done
+target=/etc/caddy/auth/ynabexpenseform
+if [[ ! -e $target && -s $seed/private/auth/ynabexpenseform ]]; then
+    install -m640 -o root -g caddy "$seed/private/auth/ynabexpenseform" "$target"
+fi
+[[ -s $target ]] || { echo "Missing auth file for ynabexpenseform" >&2; exit 1; }
 
 restart=()
-for app in libroai vdemir ynabexpenseform buddyd; do
+for app in libroai ynabexpenseform; do
     if ! id "$app" >/dev/null 2>&1; then
         useradd --system --user-group --home-dir "/srv/$app" --shell /usr/sbin/nologin "$app"
     fi
@@ -60,13 +56,6 @@ fi
 if [[ ! -e /srv/libroai/libroai.json ]]; then
     printf '{}\n' > /srv/libroai/libroai.json
 fi
-for app in vdemir buddyd; do
-    target=/srv/$app/$app.conf
-    if [[ ! -e $target && -s $seed/private/$app.conf ]]; then
-        install -m600 "$seed/private/$app.conf" "$target"
-    fi
-done
-
 install -d /srv/tarantsov-www/versions
 if [[ -d $seed/blog ]]; then
     # Build the content hash relative to the site so the staging path is irrelevant.
@@ -81,12 +70,10 @@ if [[ -d $seed/blog ]]; then
 fi
 test -f /srv/tarantsov-www/current/index.html
 
-for app in libroai vdemir ynabexpenseform buddyd; do
+for app in libroai ynabexpenseform; do
     args=
-    environment=
     case $app in
         libroai) args='-e prod' ;;
-        vdemir|buddyd) environment="EnvironmentFile=/srv/$app/$app.conf" ;;
         ynabexpenseform) args='-listen 127.0.0.1:3320' ;;
     esac
     cat > "/etc/systemd/system/$app.service" <<EOF
@@ -97,7 +84,6 @@ After=network-online.target
 [Service]
 User=$app
 WorkingDirectory=/srv/$app
-$environment
 ExecStart=/srv/$app/bin/$app $args
 Restart=on-failure
 RestartSec=2s
@@ -141,10 +127,9 @@ systemctl daemon-reload
 systemctl enable --now tailscaled caddy unattended-upgrades
 systemctl reload caddy
 
-for app in ynabexpenseform vdemir libroai buddyd; do
+for app in ynabexpenseform libroai; do
     case $app in
         libroai) private=/srv/libroai/.keyring ;;
-        vdemir|buddyd) private=/srv/$app/$app.conf ;;
         ynabexpenseform) private=/etc/caddy/auth/$app ;;
     esac
     if [[ -x /srv/$app/bin/$app && -s $private ]]; then

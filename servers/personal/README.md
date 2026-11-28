@@ -6,15 +6,15 @@ Debian 13 on Prepaid-Host in Frankfurt. Admin over Tailscale as `root@personal-v
 | --- | --- | --- |
 | `tarantsov.com`, `www.tarantsov.com` | `pub/tarantsov` | `/srv/tarantsov-www/current` points to a versioned static build |
 | `assistant-budget.tarantsov.com` | `andreyvit/ynabexpenseform` | `ynabexpenseform.service`, loopback port 3320 |
-| `bot.lifehack.clients.tarantsov.com` | `lifehack/virtual-demir` | `vdemir.service`, loopback port 3200 |
 | LibroAI | `andreyvit/buddyd`, LibroAI revision | `libroai.service`, loopback port 4001. Public `libroai.com` points elsewhere. |
-| `buddy.tarantsov.com` | `andreyvit/buddyd`, older Buddy revision | `buddyd.service`, loopback port 3300. Requires Buddy’s private config. |
+
+Virtual Demir is retired and Buddy is skipped. Their old files are outside the deploy.
 
 Each app has its executable in `/srv/APP/bin/APP` and writes data under `/srv/APP/data`. Use `journalctl -u APP` for logs. Caddy routes live in `/etc/caddy/Caddyfile`, password hashes in `/etc/caddy/auth/`, and Caddy-managed TLS under `/var/lib/caddy/.local/share/caddy/`.
 
 ## Build and deploy
 
-Run [build.sh](build.sh) on the Mac with the source checkouts. Pass an app name to build just that app. The script builds fresh Linux binaries. It pins the legacy app revisions that ran on Rhodes, including the matching LibroAI dependency snapshots. YNAB uses its standalone `cmd/ynabexpenseform` and its private local build config.
+Run [build.sh](build.sh) on the Mac with the source checkouts. Pass an app name to build just that app. The script builds fresh Linux binaries. It pins the LibroAI revision that ran on Rhodes and the matching dependency snapshots. YNAB uses its standalone `cmd/ynabexpenseform` and its private local build config.
 
 ```sh
 out=$(mktemp -d)
@@ -33,8 +33,8 @@ For the blog, use `./build.sh "$out" blog` and rsync `"$out/blog/"` to `/root/pe
 Place the script and Caddyfile together in `/root/personal-setup/`. Stage fresh builds and private inputs under `/root/personal-seed/`, mode 0700:
 
 - `bin/APP` and `blog/` come from `build.sh`.
-- `private/auth/{ynabexpenseform,vdemir,buddyd}` each contain the existing Caddy Basic Auth user/hash lines.
-- `private/vdemir.conf` is the Virtual Demir environment file. `private/libroai.keyring` decrypts LibroAI's embedded configuration. `private/buddyd.conf` needs Buddy's OpenAI key and `DATA_DIR=/srv/buddyd/data`, `BASE_URL=https://buddy.tarantsov.com/`, `PORT=3300`.
+- `private/auth/ynabexpenseform` contains the existing Caddy Basic Auth user and hash.
+- `private/libroai.keyring` decrypts LibroAI's embedded configuration.
 - `data/APP/` holds each initial data snapshot. Setup imports it once. For a final cutover, stop the old writers and copy their final state while the receiving apps are stopped.
 - Optional `tls/` holds the Caddy certificate store from the old host. Transfer it over SSH.
 
