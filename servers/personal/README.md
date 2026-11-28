@@ -1,87 +1,49 @@
-# Personal server
+# Personal VPS
 
-One Go process serves the tarantsov.com blog from disk and the YNAB expense form,
-with hostname routing and automatic HTTPS. No Caddy, Node, or separate expense
-process is needed. The executable is built with CGO disabled.
+Debian 13 on Prepaid-Host in Frankfurt. Admin over Tailscale as `root@personal-vps`. Caddy serves the blog and terminates HTTPS. Each app has its own user, binary, and systemd unit.
 
-## Build and run
+| Site | Source checkout under `~/Developer` | On the server |
+| --- | --- | --- |
+| `tarantsov.com`, `www.tarantsov.com` | `pub/tarantsov` | `/srv/tarantsov-www/current` points to a versioned static build |
+| `assistant-budget.tarantsov.com` | `andreyvit/ynabexpenseform` | `ynabexpenseform.service`, loopback port 3320 |
+| `bot.lifehack.clients.tarantsov.com` | `lifehack/virtual-demir` | `vdemir.service`, loopback port 3200 |
+| LibroAI | `andreyvit/buddyd`, LibroAI revision | `libroai.service`, loopback port 4001. Public `libroai.com` points elsewhere. |
+| `buddy.tarantsov.com` | `andreyvit/buddyd`, older Buddy revision | `buddyd.service`, loopback port 3300. Requires Buddy’s private config. |
 
-Run these commands in `servers/personal`:
+Each app has its executable in `/srv/APP/bin/APP` and writes data under `/srv/APP/data`. Use `journalctl -u APP` for logs. Caddy routes live in `/etc/caddy/Caddyfile`, password hashes in `/etc/caddy/auth/`, and Caddy-managed TLS under `/var/lib/caddy/.local/share/caddy/`.
 
-```
-make site       # build public/ in the blog checkout (for local serving)
-make test
-make build      # bin/personal-linux-amd64; GOARCH=arm64 also supported
-make run        # development: 127.0.0.1:8080
-```
+## Build and deploy
 
-StaticSites maps hostnames to filesystem paths. Production serves tarantsov.com
-from `/srv/tarantsov-www/current`, matching the blog's existing Makefile and
-`_deploy/deploy.sh` deployment layout. That script switches the `current` symlink
-to a new version; the server sees the new files without a rebuild or restart.
-Local environments use `../../../Developer/pub/tarantsov/public`.
+Run [build.sh](build.sh) on the Mac with the source checkouts. Pass an app name to build just that app. The script builds fresh Linux binaries. It pins the legacy app revisions that ran on Rhodes, including the matching LibroAI dependency snapshots. YNAB uses its standalone `cmd/ynabexpenseform` and its private local build config.
 
-`www.tarantsov.com` redirects permanently (308) to `https://tarantsov.com`,
-preserving the path and query. Both hostnames are included in the ACME allowlist.
-
-The blog is not a Go dependency and its output is not copied here. Build and
-deploy it separately. The expense-form library still uses the local go.mod
-replacement at `../../../Developer/andreyvit/ynabexpenseform` at build time.
-
-Local requests must carry the intended hostname, for example:
-
-```
-curl -H 'Host: tarantsov.com' http://127.0.0.1:8080/
+```sh
+out=$(mktemp -d)
+./build.sh "$out" ynabexpenseform
+host=root@personal-vps
+ssh "$host" 'install -d -m700 /root/personal-setup /root/personal-seed/bin'
+scp setup.sh Caddyfile "$host:/root/personal-setup/"
+scp "$out/bin/ynabexpenseform" "$host:/root/personal-seed/bin/"
+ssh "$host" 'bash /root/personal-setup/setup.sh'
 ```
 
-The expense hostname is recorded in config.json. It requires HTTP Basic auth
-using the existing assistant username and password. Development HTTP is bound
-to loopback. The expense application is linked directly through its http.Handler.
+For the blog, use `./build.sh "$out" blog` and rsync `"$out/blog/"` to `/root/personal-seed/blog/`. Setup publishes it through an atomic symlink switch. The old app and blog deploy commands may still target Rhodes. Use the commands above for this server.
 
-## Configuration and secrets
+## New server
 
-Embedded config.json accepts comments and trailing commas. Configuration applies
-`all`, the environment group, the environment, then the optional override file.
-The default environment is development; choose another with `-env production`,
-`-env staging`, or `-env testing`. Unknown environments fail at startup.
-All configuration other than environment selection lives in JSON.
+Place the script and Caddyfile together in `/root/personal-setup/`. Stage fresh builds and private inputs under `/root/personal-seed/`, mode 0700:
 
-The YNAB token and Basic-auth bcrypt hash are Secretbox encrypted. `.keyring`
-contains a generated `default` key in `name=hex` format, is ignored by Git, and
-has mode 0600. Preserve this file: it is required to decrypt the embedded values.
-It is not embedded in the binary. Encrypt another value using:
+- `bin/APP` and `blog/` come from `build.sh`.
+- `private/auth/{ynabexpenseform,vdemir,buddyd}` each contain the existing Caddy Basic Auth user/hash lines.
+- `private/vdemir.conf` is the Virtual Demir environment file. `private/libroai.keyring` decrypts LibroAI's embedded configuration. `private/buddyd.conf` needs Buddy's OpenAI key and `DATA_DIR=/srv/buddyd/data`, `BASE_URL=https://buddy.tarantsov.com/`, `PORT=3300`.
+- `data/APP/` holds each initial data snapshot. Setup imports it once. For a final cutover, stop the old writers and copy their final state while the receiving apps are stopped.
+- Optional `tls/` holds the Caddy certificate store from the old host. Transfer it over SSH.
 
-```
-./bin/personal-linux-amd64 -encrypt-secret default < secret.txt
-```
+Run `bash /root/personal-setup/setup.sh` as root. It installs the packages, locale, firewall, Caddy, and service units. Rerunning it preserves private settings and live app data.
 
-Run the binary matching your local OS, or `go run . -encrypt-secret default`.
-The command strips surrounding whitespace. The output is `keyname:base64`,
-containing a random 24-byte nonce followed by authenticated ciphertext.
+Enroll the server in Tailscale as `personal-vps`. In the admin console, select the machine and disable key expiry. Verify that a separate machine can SSH to its tailnet address with a key. Then create `/etc/personal-ssh-tailnet-only` and remove the public UFW rule with `ufw delete allow 22/tcp`. Keep the provider console available for recovery.
 
-Production expects `/srv/personal/keyring`, writable `/srv/personal/acme`, and
-`/srv/personal/production.json` (required, may contain `{}`). Staging has a separate
-cache and required `staging.json`, and uses Let's Encrypt's staging CA.
-Paths can be changed by JSON overrides. The binary also needs the configured static site directories at runtime, along
-with the keyring and ACME cache. No source checkout is needed on the server.
+## DNS cutover
 
-HTTPS uses a hostname allowlist and a persistent ACME cache. Port 80 answers
-ACME challenges and redirects allowed hosts to HTTPS; port 443 serves the apps.
-DNS must point at the new machine and both ports must be reachable before real
-certificates can be issued. Certificates have not been issued during local tests.
+Check the blog and app routes with `curl --resolve NAME:443:NEW_IP https://NAME/`. Check the local backends separately for sites protected by Caddy authentication. New domains without a cached certificate get one after DNS points here.
 
-To add another static site, map its hostname to its directory in StaticSites.
-Use Redirects for aliases pointing to a canonical site hostname. Directory
-listings and dotfiles are not served.
-
-## Migration status
-
-`serverconf.sh` is the imported historical Rhodes setup script, retained as a
-reference; it still configures Caddy and Plex. It is not used by the new Makefile.
-Do not run it to provision the replacement. This implementation has not changed
-Rhodes, DNS, or any deployed services. A new minimal provisioning/service setup
-can replace that legacy script once the new machine is selected.
-
-The blog’s existing deployment script still writes Caddy configuration and reloads
-Caddy on Rhodes; its deployment commands have not been changed or run. Those
-Caddy steps must be removed when switching deployment to the replacement server.
+After Andrey confirms, update the Rhodes address records in NearlyFreeSpeech and preserve their TTLs. Move only names that belong on this server. Keep the old server available through the existing TTL. For stateful apps, use one writer during propagation. Verify DNS and real HTTPS from outside after switching.

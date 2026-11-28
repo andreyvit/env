@@ -1,0 +1,38 @@
+{
+    email andrey@tarantsov.com
+}
+
+tarantsov.com {
+    root * /srv/tarantsov-www/current
+    file_server
+}
+
+
+buddy.tarantsov.com {
+    basicauth {
+        import /etc/caddy/auth/buddyd
+    }
+    reverse_proxy 127.0.0.1:3300
+}
+
+bot.lifehack.clients.tarantsov.com {
+    basicauth {
+        import /etc/caddy/auth/vdemir
+    }
+    reverse_proxy 127.0.0.1:3200
+}
+
+assistant-budget.tarantsov.com {
+    basicauth {
+        import /etc/caddy/auth/ynabexpenseform
+    }
+    reverse_proxy 127.0.0.1:3320 {
+        transport http {
+            response_header_timeout 180s
+        }
+    }
+}
+
+www.tarantsov.com {
+    redir https://tarantsov.com{uri} permanent
+}
