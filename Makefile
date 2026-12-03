@@ -1,14 +1,19 @@
 .PHONY: help preinstall-mac preinstall-linux mac linux common install-mac install-common
 .PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-brew
+.PHONY: install-oneleet
 .PHONY: install-gocachetrim install-gocachetrim-agent
-.PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills zedconfig cmuxconfig
+.PHONY: install-launch-agents install-folder-cleanup-agent
+.PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills agent-instructions zedconfig cmuxconfig
 .PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements ulysses
 .PHONY: retired-kwm retired-itunes
 
 BREW = HOMEBREW_NO_ASK=1 brew
+GOCACHETRIM_PACKAGE = github.com/dotwaffle/gocachetrim@latest
 
 help:
 	@echo "make preinstall-mac mac install-mac"
+	@echo "make install-oneleet  # Oneleet Agent for work Macs"
+	@echo "make install-launch-agents"
 	@echo "make preinstall-linux linux"
 	@echo "make ulysses  # after launching Ulysses once"
 	@echo ""
@@ -24,10 +29,21 @@ preinstall-linux:
 
 mac: common zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon
 linux: common
-common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills
+common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills agent-instructions
 
-install-mac: install-brew install-mas install-common install-gocachetrim-agent
+install-mac: install-brew install-mas install-common install-launch-agents
 install-common: install-gopkg install-npm
+
+install-oneleet:
+	@set -eu; \
+		test "$$(uname -s)" = Darwin || { echo "Oneleet Agent target requires macOS" >&2; exit 1; }; \
+		if [ -d /Applications/Oneleet.app ]; then echo "Oneleet Agent is already installed"; exit 0; fi; \
+		tmp=$$(mktemp -d -t oneleet); \
+		trap 'rm -rf "$$tmp"' EXIT; \
+		pkg="$$tmp/Oneleet.pkg"; \
+		curl -fLsS --retry 2 -o "$$pkg" https://api.oneleet.com/api/v1/agent/installers/macos; \
+		/usr/sbin/spctl --assess --type install "$$pkg"; \
+		sudo /usr/sbin/installer -pkg "$$pkg" -target /
 
 preinstall-env-symlink:
 	test -d ~/env || ln -s ~/Library/'Mobile Documents/com~apple~CloudDocs/env' ~/
@@ -76,6 +92,24 @@ agent-skills:
 	ln -sfn ~/env/skills/watch-video ~/.claude/skills/watch-video
 	ln -sfn ~/env/skills/bring-config-into-env ~/.codex/skills/bring-config-into-env
 	ln -sfn ~/env/skills/bring-config-into-env ~/.claude/skills/bring-config-into-env
+
+agent-instructions:
+	@set -e; \
+		source="$(CURDIR)/config/USER-LOCAL-AGENTS.md"; \
+		set -- ~/.codex/AGENTS.md ~/.claude/CLAUDE.md ~/.grok/AGENTS.md \
+			~/.gemini/AGENTS.md ~/.config/opencode/AGENTS.md; \
+		for destination do \
+			if [ -e "$$destination" ] && [ ! -L "$$destination" ]; then \
+				if [ ! -f "$$destination" ] || [ -s "$$destination" ]; then \
+					echo "$$destination exists and is not an empty file or symlink; move it aside first" >&2; \
+					exit 1; \
+				fi; \
+			fi; \
+		done; \
+		for destination do \
+			mkdir -p "$${destination%/*}"; \
+			ln -sfn "$$source" "$$destination"; \
+		done
 
 zedconfig:
 	mkdir -p ~/.config
@@ -330,33 +364,31 @@ install-gopkg: install-gocachetrim
 	go install golang.org/x/tools/gopls@latest
 
 install-gocachetrim:
-	go install github.com/dotwaffle/gocachetrim@latest
+	go install $(GOCACHETRIM_PACKAGE)
 
-install-gocachetrim-agent: install-gocachetrim
+install-launch-agents: install-gocachetrim-agent
+	@set -e; \
+		for plist in config/launch-agents/*.plist; do \
+			[ -f "$$plist" ] || continue; \
+			bin/install-launch-agent "$$plist"; \
+		done
+
+install-folder-cleanup-agent:
+	bin/install-launch-agent config/launch-agents/com.andreyvit.folder-cleanup.plist
+
+install-gocachetrim-agent:
 	@set -eu; \
 		go_bin=$$(go env GOBIN); \
 		if [ -z "$$go_bin" ]; then go_path=$$(go env GOPATH); go_bin="$${go_path%%:*}/bin"; fi; \
+		if [ ! -x "$$go_bin/gocachetrim" ]; then go install $(GOCACHETRIM_PACKAGE); fi; \
 		go_cache=$$(go env GOCACHE); \
-		label=com.andreyvit.gocachetrim; \
-		domain="gui/$$(id -u)"; \
-		agents="$(HOME)/Library/LaunchAgents"; \
-		logs="$(HOME)/Library/Logs"; \
-		plist="$$agents/$$label.plist"; \
-		launchctl print "$$domain" >/dev/null; \
-		mkdir -p "$$agents" "$$logs"; \
-		tmp=$$(mktemp "$$agents/.gocachetrim.XXXXXX"); \
-		trap 'if [ -e "$$tmp" ]; then unlink "$$tmp"; fi' EXIT; \
-		cp "config/gocachetrim/$$label.plist.in" "$$tmp"; \
+		tmp=$$(mktemp -t gocachetrim-agent); \
+		trap 'rm -f "$$tmp"' EXIT; \
+		cp config/gocachetrim/com.andreyvit.gocachetrim.plist.in "$$tmp"; \
 		plutil -insert ProgramArguments.0 -string "$$go_bin/gocachetrim" "$$tmp"; \
 		plutil -insert ProgramArguments.2 -string "$$go_cache" "$$tmp"; \
-		plutil -replace StandardErrorPath -string "$$logs/gocachetrim.log" "$$tmp"; \
-		plutil -lint -s "$$tmp"; \
-		if launchctl print "$$domain/$$label" >/dev/null 2>&1; then \
-			if cmp -s "$$tmp" "$$plist"; then exit 0; fi; \
-			launchctl bootout "$$domain/$$label"; \
-		fi; \
-		mv "$$tmp" "$$plist"; \
-		launchctl bootstrap "$$domain" "$$plist"
+		plutil -replace StandardErrorPath -string "$$HOME/Library/Logs/gocachetrim.log" "$$tmp"; \
+		bin/install-launch-agent "$$tmp"
 
 install-npm:
 	npm install -g linearis

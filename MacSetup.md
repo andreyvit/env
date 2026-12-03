@@ -62,6 +62,8 @@ Follow any manual instructions printed by the targets. `preinstall-mac` checks H
 
 For a partial rerun, use `make install-brew`, `make install-mas`, or `make install-common`. Keep the app inventory in the Makefile rather than maintaining a second list here. The initial installs in Step 1 are the bootstrap exceptions.
 
+`make install-mac` also installs the user LaunchAgents. To set them all up again, run `make install-launch-agents` from your desktop session. It leaves unchanged, loaded agents alone. Add static plists to `config/launch-agents` to include them in this target.
+
 When migrating, preserve any existing app configuration that has not yet been incorporated into env before running the configuration targets. Some targets replace configuration folders; others stop if an existing folder must be moved aside. Open a new terminal after setup so it picks up the shell configuration.
 
 ### Go build cache
@@ -87,6 +89,22 @@ Restore accounts, licenses from 1Password, and existing app settings. Complete t
 - Enable launching the engine at login.
 - Disable “Include Applications in Status Menu”.
 - Verify that macro groups and shortcuts have appeared, and try a familiar macro.
+
+#### Folder cleanup
+
+Preview on macOS 15 or later:
+
+```sh
+/opt/homebrew/bin/go run "$HOME/env/bin/folder-cleanup.go" --preview
+```
+
+The script archives Desktop screenshots and screen recordings up to 100 MB after 72 hours to `pcloud:Andrey/Screenshots/YYYY-MM`. It matches standard Mac and Simulator filenames. It checks the uploaded size and SHA-1 before moving the local copy to Trash. It also trashes visible, top-level regular files in Downloads after 72 hours if they are smaller than 100 MB. It skips common partial downloads. Keep incomplete torrents in a subfolder if the client writes them without a partial-download suffix.
+
+`make install-mac` installs the folder cleanup agent. To install it on its own, run `make install-folder-cleanup-agent`. Cleanup runs daily at 5 a.m. local time. If the Mac is asleep, launchd runs it when the Mac wakes. The last scheduled run writes to `~/Library/Logs/folder-cleanup-scheduled.log`.
+
+Stop an active run with `launchctl kill SIGTERM "gui/$(id -u)/com.andreyvit.folder-cleanup"`. The next scheduled run remains enabled.
+
+The **Folder Cleanup** macro in Keyboard Maestro runs the preview manually and writes it to `~/Library/Logs/folder-cleanup.log`.
 
 ### Browsers and 1Password
 

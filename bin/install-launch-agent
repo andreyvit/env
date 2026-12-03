@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+
+source_plist=$1
+plutil -lint -s "$source_plist"
+label=$(plutil -extract Label raw -o - "$source_plist")
+domain="gui/$(id -u)"
+service="$domain/$label"
+agents="$HOME/Library/LaunchAgents"
+installed="$agents/$label.plist"
+
+launchctl print "$domain" >/dev/null
+if cmp -s "$source_plist" "$installed"; then
+    if ! launchctl print "$service" >/dev/null 2>&1; then
+        launchctl bootstrap "$domain" "$installed"
+    fi
+    exit 0
+fi
+
+mkdir -p "$agents" "$HOME/Library/Logs"
+staged=$(mktemp "$agents/.$label.XXXXXX")
+trap 'rm -f "$staged"' EXIT
+install -m 644 "$source_plist" "$staged"
+if launchctl print "$service" >/dev/null 2>&1; then
+    launchctl bootout "$service"
+fi
+mv "$staged" "$installed"
+launchctl bootstrap "$domain" "$installed"
