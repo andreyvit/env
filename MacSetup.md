@@ -66,6 +66,12 @@ For a partial rerun, use `make install-brew`, `make install-mas`, or `make insta
 
 When migrating, preserve any existing app configuration that has not yet been incorporated into env before running the configuration targets. Some targets replace configuration folders; others stop if an existing folder must be moved aside. Open a new terminal after setup so it picks up the shell configuration.
 
+### Bluetooth foot pedal
+
+The login agent runs `~/env/bin/apply-foot-pedal-mapping`. It maps the right pedal (Page Down) to F5 for Aqua Voice and the left pedal (Page Up) to F16. Set the pedal to Page Up / Page Down mode.
+
+In Shortcuts, create a Bluetooth automation for **Bluetooth Music Pedal → Is Connected → Run Immediately**. Add a **Run Shell Script** action with `"$HOME/env/bin/apply-foot-pedal-mapping" --wait`. Shortcuts needs **Settings → Advanced → Allow Running Scripts** for this action. The automation restores the mapping when the pedal reconnects. The script waits up to five seconds for macOS to register the keyboard.
+
 ### Go build cache
 
 `make install-mac` sets up an hourly `gocachetrim` LaunchAgent for your macOS account. To set it up separately, run `make install-gocachetrim-agent` from your desktop session. Each trim targets 50 GiB and keeps entries whose Go cache timestamps are less than two hours old, so the cache can stay above the target during heavy builds.

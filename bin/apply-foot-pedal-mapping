@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+
+pedal='{"VendorID":1256,"ProductID":28705,"Product":"Bluetooth Music Pedal"}'
+# Right: Page Down → F5. Left: Page Up → F16.
+mapping='{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x70000004e,"HIDKeyboardModifierMappingDst":0x70000003e},{"HIDKeyboardModifierMappingSrc":0x70000004b,"HIDKeyboardModifierMappingDst":0x70000006b}]}'
+
+# A Bluetooth connection event can arrive before the keyboard service is ready.
+case "${1-}" in
+    '') attempts=1 ;;
+    --wait) attempts=6 ;;
+    *) printf 'Usage: %s [--wait]\n' "$0" >&2; exit 2 ;;
+esac
+
+while :; do
+    result=$(/usr/bin/hidutil property --matching "$pedal" --set "$mapping")
+    case "$result" in
+        *HIDKeyboardModifierMappingDst*) exit 0 ;;
+    esac
+    attempts=$((attempts - 1))
+    [ "$attempts" -gt 0 ] || break
+    /bin/sleep 1
+done
+
+if [ "${1-}" = "--wait" ]; then
+    printf 'Bluetooth Music Pedal keyboard service did not appear.\n' >&2
+    exit 1
+fi
