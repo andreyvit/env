@@ -129,3 +129,6 @@ autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
 
 true
+
+# Vite+ bin (https://viteplus.dev)
+. "/Users/andreyvit/.config/vite-plus/env"
