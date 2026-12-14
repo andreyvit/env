@@ -49,6 +49,11 @@ For each invocation, choose **Download** (`d`), review the dry run, then confirm
 
 After copying, add the sync pairs above in pCloud Drive and let it finish reconciling. On a fresh setup without a source Mac, create these local folders and configure the same pairs to download their contents from pCloud. `~/pCloud Drive` is the virtual drive, not a folder to copy with `rditto`.
 
+Once pCloud has synced `~/Personal/Secrets`, `make mac` links `~/.secrets` to it.
+Run `make secrets-symlink` to create just this link. If a local `~/.secrets` already
+exists, reconcile its contents privately before replacing it. Keep key files
+owner-only (mode 0600) and outside this repository.
+
 ## Step 2. Install apps and configure env
 
 Sign in to the Mac App Store, then run:
