@@ -66,6 +66,10 @@ For a partial rerun, use `make install-brew`, `make install-mas`, or `make insta
 
 When migrating, preserve any existing app configuration that has not yet been incorporated into env before running the configuration targets. Some targets replace configuration folders; others stop if an existing folder must be moved aside. Open a new terminal after setup so it picks up the shell configuration.
 
+### AJAZZ AKP03
+
+[Stream Dock software updates for macOS](https://ajazz.key123.vip/mac)
+
 ### Bluetooth foot pedal
 
 The login agent runs `~/env/bin/apply-foot-pedal-mapping`. It maps the right pedal (Page Down) to F5 for Aqua Voice and the left pedal (Page Up) to F16. Set the pedal to Page Up / Page Down mode.
