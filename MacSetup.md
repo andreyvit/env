@@ -25,12 +25,13 @@ The Makefile is the source of truth for the remaining app and package installati
 
 ### Migrate data and configure pCloud
 
-When migrating from another Mac, copy `~/Developer` and the local pCloud-synced folders. These permanent sync pairs were verified on this Mac on 2026-09-23; review the source Mac's pCloud Sync list for any other permanent folders to migrate.
+When migrating from another Mac, copy `~/Developer` and the local pCloud-synced folders. Review the source Mac's pCloud Sync list for any other permanent folders to migrate.
 
 | Local folder | pCloud folder |
 | --- | --- |
 | `~/Vault` | `/Vault` |
 | `~/Personal` | `/Andrey/Personal` |
+| `~/.secrets` | `/Andrey/Secrets` |
 
 `~/Developer` is a separate migration item, not one of the configured pCloud sync pairs. Copy the whole folder to preserve repositories, worktrees, and uncommitted work. Also review the source Mac's Desktop, Documents, Downloads, and other home folders for anything else to keep.
 
@@ -49,10 +50,11 @@ For each invocation, choose **Download** (`d`), review the dry run, then confirm
 
 After copying, add the sync pairs above in pCloud Drive and let it finish reconciling. On a fresh setup without a source Mac, create these local folders and configure the same pairs to download their contents from pCloud. `~/pCloud Drive` is the virtual drive, not a folder to copy with `rditto`.
 
-Once pCloud has synced `~/Personal/Secrets`, `make mac` links `~/.secrets` to it.
-Run `make secrets-symlink` to create just this link. If a local `~/.secrets` already
-exists, reconcile its contents privately before replacing it. Keep key files
-owner-only (mode 0600) and outside this repository.
+Keep everything private in `~/.secrets`, including API keys and personal Automation
+files in `~/.secrets/Automation/`. On each Mac, configure pCloud to sync
+`/Andrey/Secrets` directly to the local folder `~/.secrets`. No symlink is needed.
+Keep directories owner-only (0700) and files owner-only (0600). Never commit
+private files to this public repository.
 
 ## Step 2. Install apps and configure env
 

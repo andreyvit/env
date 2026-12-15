@@ -4,7 +4,7 @@
 .PHONY: install-gocachetrim install-gocachetrim-agent
 .PHONY: install-launch-agents install-folder-cleanup-agent
 .PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills agent-instructions zedconfig cmuxconfig
-.PHONY: secrets-symlink xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements ulysses
+.PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements ulysses
 .PHONY: retired-kwm retired-itunes
 
 BREW = HOMEBREW_NO_ASK=1 brew
@@ -27,7 +27,7 @@ help:
 preinstall-mac: preinstall-env-symlink preinstall-brew
 preinstall-linux:
 
-mac: common secrets-symlink zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon
+mac: common zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon
 linux: common
 common: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills agent-instructions
 
@@ -47,14 +47,6 @@ install-oneleet:
 
 preinstall-env-symlink:
 	test -d ~/env || ln -s ~/Library/'Mobile Documents/com~apple~CloudDocs/env' ~/
-
-secrets-symlink:
-	@test -d "$$HOME/Personal/Secrets" || { echo "Sync ~/Personal/Secrets from pCloud first" >&2; exit 1; }
-	@if [ -L "$$HOME/.secrets" ] && [ "$$HOME/.secrets" -ef "$$HOME/Personal/Secrets" ]; then exit 0; fi; \
-		if [ -e "$$HOME/.secrets" ] || [ -L "$$HOME/.secrets" ]; then \
-			echo "Existing ~/.secrets points elsewhere or is not a symlink. Migrate it first." >&2; exit 1; \
-		fi; \
-		chmod 700 "$$HOME/Personal/Secrets" && ln -s "$$HOME/Personal/Secrets" "$$HOME/.secrets"
 
 preinstall-brew:
 	which brew || /bin/bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
