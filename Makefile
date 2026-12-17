@@ -84,14 +84,43 @@ emacsconfig:
 	ln -s ~/env/config/emacs ~/.emacs
 
 agent-skills:
-	mkdir -p ~/.codex/skills ~/.claude/skills
-	ln -sfn ~/env/skills/download-movie ~/.codex/skills/download-movie
-	ln -sfn ~/env/skills/download-movie ~/.claude/skills/download-movie
-	ln -sfn ~/env/skills/hatch-pet ~/.codex/skills/hatch-pet
-	ln -sfn ~/env/skills/watch-video ~/.codex/skills/watch-video
-	ln -sfn ~/env/skills/watch-video ~/.claude/skills/watch-video
-	ln -sfn ~/env/skills/bring-config-into-env ~/.codex/skills/bring-config-into-env
-	ln -sfn ~/env/skills/bring-config-into-env ~/.claude/skills/bring-config-into-env
+	@set -e; \
+		mkdir -p ~/.agents/skills ~/.claude/skills ~/.gemini/config; \
+		seen=":"; \
+		for root in "$(CURDIR)/skills" "$(CURDIR)"/skills.d/*; do \
+			[ -d "$$root" ] || continue; \
+			for skill in "$$root"/*; do \
+				[ -f "$$skill/SKILL.md" ] || continue; \
+				name=$$(basename "$$skill"); \
+				case "$$seen" in *:"$$name":*) continue ;; esac; \
+				seen="$$seen$$name:"; \
+				for dir in ~/.agents/skills ~/.claude/skills; do \
+					dest="$$dir/$$name"; \
+					if [ -e "$$dest" ] && [ ! -L "$$dest" ]; then \
+						echo "$$dest exists and is not a symlink; move it aside first" >&2; \
+						exit 1; \
+					fi; \
+					ln -sfn "$$skill" "$$dest"; \
+				done; \
+			done; \
+		done; \
+		skills_cfg="$(CURDIR)/config/gemini-skills.json"; \
+		if [ -e ~/.gemini/config/skills.json ] && [ ! -L ~/.gemini/config/skills.json ]; then \
+			echo "~/.gemini/config/skills.json exists and is not a symlink; move it aside first" >&2; \
+			exit 1; \
+		fi; \
+		ln -sfn "$$skills_cfg" ~/.gemini/config/skills.json; \
+		[ ! -L ~/.gemini/antigravity/skills ] || rm -f ~/.gemini/antigravity/skills; \
+		for provider in ~/.t3/userdata/providers/antigravity/*; do \
+			[ -d "$$provider/config" ] || continue; \
+			dest="$$provider/config/skills.json"; \
+			if [ -e "$$dest" ] && [ ! -L "$$dest" ]; then \
+				echo "$$dest exists and is not a symlink; move it aside first" >&2; \
+				exit 1; \
+			fi; \
+			ln -sfn ~/.gemini/config/skills.json "$$dest"; \
+			[ ! -L "$$provider/antigravity-acp/skills" ] || rm -f "$$provider/antigravity-acp/skills"; \
+		done
 
 agent-instructions:
 	@set -e; \
