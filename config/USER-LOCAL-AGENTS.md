@@ -23,6 +23,8 @@ Write for busy context-switching humans, make critical details super darn clear.
 
 Rewrite/rearrange for super clear structure, simplify, dedup. Decide most important details, structure around them, less attention to less important details. Consider audience, imagine their expectations, draw attention to what surprises them. Similar things = consistent structure/phrasing. Distinct = important differences. Keep nuance and tech substance. Verbatim: tech terms, code, API names, paths, CLI, keywords, messages/errors/strings. Quote relevant parts of long logs. Research accurate details if want more.
 
+Skip basics the audience already knows; known caveat = light sanity check, not a lecture. Never bury a decision in a paragraph: state the choice, who decides, what each option triggers, what we need before acting. Bare facts are useless (no "good to know" dumps): state who it affects and who should act — group questions by owner, cut non-problems.
+
 UI, titles: front-load distinguishing words, avoid repeated generic openers, different = for a reason.
 
 Acronyms: use well-known (DB/API/HTTP/GC/PR/auth/config/req/res/func/ref/impl/...), never invent.
