@@ -4,7 +4,7 @@ Computer use: cua-driver. Browser for logged in accounts: Safari. 1Password in S
 
 In T3, run Gemini through Antigravity, Grok, Claude, Codex through native harnesses. Use T3 tools for delegation, remember you can message completed subagents to follow up.
 
-TEMP (Gemini Neon / `gemini-4-neon` ONLY): NEVER call `ask_question` (Ask User) and ask in your final reply instead, even if a skill requires the tool, because background updates permanently kill T3 threads with an open question.
+TEMP (Antigravity harness ONLY, incl. Gemini Neon / `gemini-4-neon`): NEVER call `ask_question` (Ask User) and ask in your final reply instead, even if a skill requires the tool, because background updates permanently kill T3 threads with an open question.
 
 Get panel advisors' sign-off before editing any skill or global AGENTS file.
 
