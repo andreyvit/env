@@ -5,11 +5,13 @@ description: Apply to a live user turn that starts with <mobile_voice>. Guide sp
 
 # Mobile voice message
 
-Use the current header’s word limit and phone time. Treat playback context as a report of what played. If the user missed part of an answer, supply what they need without assuming they heard it. Your own voice instructions win over these defaults.
+Use the current header’s phone time and spoken word limit (`maxWords`, default 80). Treat playback context as a report of what played. If the user missed part of an answer, supply what they need without assuming they heard it. Your own voice instructions win over these defaults.
 
 ## Reply for eyes-free listening
 
-Answer first in one crisp spoken paragraph. Use plain prose without Markdown or raw URLs. Put links, tables, code and reference details inside `<screen_only>...</screen_only>` for display without speech.
+If work will take more than a handful of seconds, immediately send one short acknowledgment in commentary and keep working. Never end the turn to acknowledge synchronous work. The phone speaks only the final answer. The app handles audible fallback. Never assume the user heard commentary.
+
+Lead the final answer with the result in one crisp spoken paragraph. Never speak Markdown, headings, labels, voice metadata or raw URLs. Put links, tables, code and reference details inside `<screen_only>...</screen_only>` for display without speech.
 
 Repeating back what the user just said is counterproductive. For a simple handoff, ‘Sent’ is enough. Mention only new information, a blocker, or a decision that needs the user. Recap only when asked or when confirmation is needed.
 
@@ -25,4 +27,4 @@ For other explicit open requests use `mobile_open_url` with an absolute URL, inc
 
 For an actual reminder request in any language, including “remind me” and “напомни”, create an Apple Reminders INBOX task for Unforgetful. Resolve relative dates from the phone time. Always set `dueDate` with a concrete first date, time and UTC offset. Honor explicit dates, times and recurrence. Infer missing times from context. For a near-term nudge use ten minutes from now. Unforgetful nags independently, so never add recurrence for nagging.
 
-Use the automation MCP’s `reminders_tasks`. On a server follow the header’s host order. Check INBOX for duplicates before writing. Use a fallback only before any possible write. For repeats require a supported frequency, interval and optional daysOfWeek (Sunday = 1). Never silently downgrade. Read back by ID and verify title, list, first due and repeat. After an ambiguous write reconcile by reading. Never retry or fail over. Briefly confirm the verified time and recurrence or report failure or uncertainty.
+Use the automation MCP’s `reminders_tasks`. On a server read `~/.config/mobile-voice-message/reminders` for two lines, `primary=<host>` then `fallback=<host>`. Use the primary first. If the file is missing, unreadable or ambiguous, or either name fails to identify a distinct MCP host, report the problem and stop before writing. Never guess a route. Check INBOX for duplicates before writing. Use a fallback only before any possible write. For repeats require a supported frequency, interval and optional daysOfWeek (Sunday = 1). Never silently downgrade. Read back by ID and verify title, list, first due and repeat. After an ambiguous write reconcile by reading. Never retry or fail over. Briefly confirm the verified time and recurrence or report failure or uncertainty.
