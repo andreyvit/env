@@ -1,5 +1,5 @@
 .PHONY: help preinstall-mac preinstall-linux mac linux common install-mac install-common
-.PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-brew
+.PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-me-symlink preinstall-brew
 .PHONY: install-oneleet
 .PHONY: install-gocachetrim install-gocachetrim-agent
 .PHONY: install-launch-agents install-folder-cleanup-agent
@@ -24,7 +24,7 @@ help:
 	@echo "* See MacSetup.md and manual/ for manual configuration steps."
 	@echo ""
 
-preinstall-mac: preinstall-env-symlink preinstall-brew
+preinstall-mac: preinstall-env-symlink preinstall-me-symlink preinstall-brew
 preinstall-linux:
 
 mac: common zedconfig cmuxconfig sublime-symlink sublime-packages sublime-merge-packages xcode hammerspoon
@@ -47,6 +47,9 @@ install-oneleet:
 
 preinstall-env-symlink:
 	test -d ~/env || ln -s ~/Library/'Mobile Documents/com~apple~CloudDocs/env' ~/
+
+preinstall-me-symlink:
+	test -e ~/me || ln -s 'Library/Mobile Documents/com~apple~CloudDocs/Me' ~/me
 
 preinstall-brew:
 	which brew || /bin/bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
