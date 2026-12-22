@@ -91,7 +91,10 @@ agent-skills:
 		mkdir -p ~/.agents/skills ~/.claude/skills ~/.gemini/config; \
 		seen=":"; \
 		for root in "$(CURDIR)/skills" "$(CURDIR)"/skills.d/*; do \
-			[ -d "$$root" ] || continue; \
+			if [ ! -d "$$root" ]; then \
+				if [ -L "$$root" ]; then printf 'warning: broken skills root, skipped: %s\n' "$$root" >&2; fi; \
+				continue; \
+			fi; \
 			for skill in "$$root"/*; do \
 				[ -f "$$skill/SKILL.md" ] || continue; \
 				name=$$(basename "$$skill"); \
