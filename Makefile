@@ -121,10 +121,13 @@ agent-skills:
 			[ -d "$$provider/config" ] || continue; \
 			dest="$$provider/config/skills.json"; \
 			if [ -e "$$dest" ] && [ ! -L "$$dest" ]; then \
-				echo "$$dest exists and is not a symlink; move it aside first" >&2; \
-				exit 1; \
+				if [ ! -f "$$dest" ] || ! jq -e --arg path "$$HOME/.gemini/config/skills.json" '. == {inherits: [{path: $$path}]}' "$$dest" >/dev/null 2>&1; then \
+					echo "$$dest exists and is not a symlink; move it aside first" >&2; \
+					exit 1; \
+				fi; \
+			else \
+				ln -sfn ~/.gemini/config/skills.json "$$dest"; \
 			fi; \
-			ln -sfn ~/.gemini/config/skills.json "$$dest"; \
 			[ ! -L "$$provider/antigravity-acp/skills" ] || rm -f "$$provider/antigravity-acp/skills"; \
 		done
 
