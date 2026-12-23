@@ -55,11 +55,8 @@ Host skiros skiros.tarantsov.com
 Host bh201
   Hostname bh201.bubblehouse.com
   User root
-Host bh300.bubblehouse.com
+Host bh*.bubblehouse.com
   User root
-Host bh301.bubblehouse.com
-  User root
-Host bh310.bubblehouse.com
-  User root
-Host bh311.bubblehouse.com
-  User root
+  # mosh needs --experimental-remote-ip=remote. Tools that set their own ProxyCommand need ProxyUseFdpass=no.
+  ProxyUseFdpass yes
+  ProxyCommand ~/env/bin/ssh-knock '%h' '%p' ~/.secrets/ssh-knock/bubblehouse

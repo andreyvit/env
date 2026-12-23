@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+import random
+import socket
+import sys
+import time
+from pathlib import Path
+
+
+def fail(message):
+    print(f"ssh-knock: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def parse_port(token):
+    if not token.isascii() or not token.isdecimal():
+        raise ValueError
+    digits = token.lstrip("0")
+    if not digits or len(digits) > 5 or int(digits) > 65535:
+        raise ValueError
+    return int(digits)
+
+
+def try_connect(ip, port, timeout):
+    sock = None
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        sock.connect((ip, port))
+        sock.setblocking(True)
+        return sock
+    except OSError:
+        if sock is not None:
+            sock.close()
+        return None
+
+
+def pass_fd(sock):
+    try:
+        with sock, socket.socket(fileno=1) as output:
+            socket.send_fds(output, [b"x"], [sock.fileno()])
+    except OSError as error:
+        fail(f"could not pass the connected socket to SSH: {error}")
+    raise SystemExit(0)
+
+
+def main():
+    if len(sys.argv) != 4 or not sys.argv[1] or not sys.argv[3]:
+        fail("usage: ssh-knock <host> <port> <ports-file>")
+    host, port_arg, ports_path = sys.argv[1:]
+    try:
+        port = parse_port(port_arg)
+    except ValueError:
+        fail("SSH port must be a decimal number from 1 to 65535")
+
+    try:
+        addresses = socket.getaddrinfo(host, port, socket.AF_INET, socket.SOCK_STREAM)
+    except (OSError, UnicodeError) as error:
+        fail(f"could not resolve IPv4 address for {host}: {error}")
+    ip = addresses[0][4][0]
+    ports_file = Path(ports_path)
+
+    try:
+        ports_file.stat()
+    except FileNotFoundError:
+        sock = try_connect(ip, port, 10.0)
+        if sock is not None:
+            pass_fd(sock)
+        fail(f"could not connect to {host}:{port} (knock ports file is missing)")
+    except OSError as error:
+        fail(f"could not check knock ports file: {error.strerror}")
+
+    sock = try_connect(ip, port, 2.0)
+    if sock is not None:
+        pass_fd(sock)
+
+    try:
+        lines = ports_file.read_text(encoding="utf-8").splitlines()
+        ports = [
+            parse_port(token)
+            for line in lines
+            for token in line.partition("#")[0].split()
+        ]
+        if not ports:
+            raise ValueError
+    except OSError as error:
+        fail(f"could not read knock ports file: {error.strerror}")
+    except ValueError:
+        fail("malformed knock ports file (expected one or more decimal ports)")
+
+    for attempt in range(1, 4):
+        if attempt > 1:
+            time.sleep(random.uniform(0.2, 0.6))
+        for knock_port in ports:
+            knock = try_connect(ip, knock_port, 1.0)
+            if knock is not None:
+                knock.close()
+        time.sleep(0.2)
+        sock = try_connect(ip, port, 2.0)
+        if sock is not None:
+            pass_fd(sock)
+    fail(f"{host}:{port} still closed after knocking")
+
+
+if __name__ == "__main__":
+    main()
