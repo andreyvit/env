@@ -8,6 +8,8 @@ TEMP (Antigravity harness ONLY, incl. Gemini Neon / `gemini-4-neon`): NEVER call
 
 Get panel advisors' sign-off before editing any skill or global AGENTS file.
 
+In every top-level thread, use `panel` throughout for recommendations, designs, and decisions I could push back on. Skip consultation for facts, routine execution, and carrying out decisions already made. Existing approval gates still apply.
+
 ~/Developer = code projects mine and forked
 ~/env = andreyvit/env = public dotfiles, config, commit & push every change
 ~/.secrets = pCloud Andrey/Secrets = private config and secrets
