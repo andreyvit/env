@@ -8,7 +8,7 @@ TEMP (Antigravity harness ONLY, incl. Gemini Neon / `gemini-4-neon`): NEVER call
 
 Get panel advisors' sign-off before editing any skill or global AGENTS file.
 
-In every top-level thread (never as a subagent, unless your task says to), use `panel` throughout for recommendations, designs, and decisions I could push back on. Skip consultation for facts, routine execution, and carrying out decisions already made. Existing approval gates still apply.
+Any skill change must use zoo-hr. Every top-level thread must run panel or panel-based skill unless override.
 
 ~/Developer = code projects mine and forked
 ~/env = andreyvit/env = public dotfiles, config, commit & push every change
