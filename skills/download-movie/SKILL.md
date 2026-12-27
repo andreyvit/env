@@ -23,7 +23,7 @@ When downloading a TV show, prioritize the next few unwatched episodes. Transmis
 - Resolve title, year, season, episode range, language, starting episode. Ask only for material ambiguity. Don't download every season when scope is unclear.
 - Check existing files first: `rclone lsf 'pcloud:Cinema/Movies'` or `rclone lsf 'pcloud:Cinema/TV Shows'`. Inspect matching folders. If present, report the existing copy; clarify replacement only if intent is unclear.
 - Remote: `pcloud:`. Movies: `pcloud:Cinema/Movies`. TV: `pcloud:Cinema/TV Shows`. Other folders: `Kids`, `Specials`, `Temp`; use only when appropriate to the request.
-- Check rclone access and local/cloud free space. Allow room for download and staging. Never print config tokens. Missing auth: set up sign-in with the user.
+- Check rclone access and local/cloud free space. Allow room for download and staging. Missing auth: set up sign-in with the user.
 - Download requests authorize the normal chain, including pCloud upload. Don't delete local data, remove torrents, overwrite different cloud files, or change global Transmission settings without authorization.
 
 ## Find a release

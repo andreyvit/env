@@ -39,7 +39,7 @@ The script uses youtube-dl with `--ignore-config` and `--no-playlist`. It retrie
 
 youtube-dl retrieves captions; it does not transcribe uncaptained audio. If the task requires spoken content and captions are absent, use an available transcription tool after downloading the media.
 
-Try anonymous public access first. If YouTube returns HTTP 429 or a bot/auth challenge, request an explicitly exported Netscape cookies file and retry with `--cookies <file>`. Never expose the cookie path or contents in logs or bundle files.
+Try anonymous public access first. If YouTube returns HTTP 429 or a bot/auth challenge, request an explicitly exported Netscape cookies file and retry with `--cookies <file>`. Keep cookie paths and contents out of bundle files.
 
 ## Bundle
 
