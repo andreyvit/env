@@ -1,0 +1,6 @@
+interface:
+  display_name: "Autonomous Agents"
+  short_description: "Start and evolve autonomous agents"
+  default_prompt: "Use $autonomous-agents to create, run or update an autonomous agent's charter and playbooks."
+policy:
+  allow_implicit_invocation: true
