@@ -1,7 +1,7 @@
 .PHONY: help preinstall-mac preinstall-linux mac linux common install-mac install-common
 .PHONY: install-brew install-mas install-gopkg install-npm preinstall-env-symlink preinstall-me-symlink preinstall-brew
 .PHONY: install-oneleet
-.PHONY: install-gocachetrim install-gocachetrim-agent
+.PHONY: install-gocachetrim install-gocachetrim-agent install-oneatatime
 .PHONY: install-launch-agents install-folder-cleanup-agent
 .PHONY: zshconfig sshconfig gitconfig gemconfig psqlrc tmuxconf emacsconfig agent-skills agent-instructions zedconfig cmuxconfig
 .PHONY: xcode sublime-symlink sublime-packages sublime-merge-packages hammerspoon karabiner-elements ulysses
@@ -397,9 +397,12 @@ install-mas:
 	mas install 1663047912     # Screens 5
 	mas install 6740315592     # Spokenly
 
-install-gopkg: install-gocachetrim
+install-gopkg: install-gocachetrim install-oneatatime
 	go install github.com/cortesi/modd/cmd/modd@latest
 	go install golang.org/x/tools/gopls@latest
+
+install-oneatatime:
+	GOBIN="$(HOME)/go/bin" go install ./bin/oneatatime.go
 
 install-gocachetrim:
 	go install $(GOCACHETRIM_PACKAGE)
