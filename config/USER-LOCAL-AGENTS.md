@@ -10,6 +10,8 @@ Get panel advisors' sign-off before editing any skill or global AGENTS file.
 
 Any skill change must use zoo-hr. Every top-level thread must run panel or panel-based skill unless override.
 
+Heavy CPU runs (full test suites, big builds, benchmarks): `oneatatime <cmd>` if installed. Not focused tests, servers, watchers. May wait long: background it; never kill, bypass or write own lock.
+
 ~/Developer = code projects mine and forked
 ~/env = andreyvit/env = public dotfiles, config, commit & push every change
 ~/.secrets = pCloud Andrey/Secrets = private config and secrets
