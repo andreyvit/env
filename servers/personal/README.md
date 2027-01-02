@@ -12,6 +12,12 @@ Virtual Demir is retired and Buddy is skipped. Their old files are outside the d
 
 Each app has its executable in `/srv/APP/bin/APP` and writes data under `/srv/APP/data`. Use `journalctl -u APP` for logs. Caddy routes live in `/etc/caddy/Caddyfile`, password hashes in `/etc/caddy/auth/`, and Caddy-managed TLS under `/var/lib/caddy/.local/share/caddy/`.
 
+## WhatsApp MCP
+
+- `gowa.service` runs GOWA v10.12.0 on `127.0.0.1:3301`. It uses `/srv/gowa/bin/whatsapp`, stores data in `/srv/gowa/data`, and reads `/srv/gowa/gowa.env` outside Git.
+- `gowa-mcp-proxy` listens on `127.0.0.1:3302` and rewrites the Host header for `/mcp` only.
+- Tailscale Serve exposes the proxy over HTTPS on port `8445` to the tailnet only. Access requires Basic Auth and excludes `family-t3`. Keep client credentials in `~/.secrets/gowa-skiros.env` (mode `0600`).
+
 ## Build and deploy
 
 Run [build.sh](build.sh) on the Mac with the source checkouts. Pass an app name to build just that app. The script builds fresh Linux binaries. It pins the LibroAI revision that ran on Rhodes and the matching dependency snapshots. YNAB uses its standalone `cmd/ynabexpenseform` and its private local build config.
